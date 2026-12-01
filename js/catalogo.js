@@ -329,7 +329,7 @@
     const gen = !isAcc(m) && vs.every(v => !v.codigo);
     $("#pd-opts").innerHTML = `<div class="opt-group"><span class="lbl">${vs.length > 1 ? "Elige la opción" : "Opción"} <span class="hint">(${gen ? "desde, con IVA" : "precios con IVA"})</span></span><div class="vlist" role="radiogroup" aria-label="Versiones">${vs.map((v, i) => `
       <label class="vrow"><input type="radio" name="pd-v" value="${i}" ${i === cheapest(vs) ? "checked" : ""}>
-        <span><span class="vn">${esc(v.nombre)}</span><br><span class="vs">${esc(gen ? (v.salida !== "—" ? v.salida + " · se concreta en el presupuesto" : "") : [v.codigo, v.kw && v.kw !== "—" ? v.kw + " kW" : "", v.fases !== "—" ? v.fases : "", v.salida !== "—" ? v.salida : "", v.cable].filter(Boolean).join(" · "))}</span></span>
+        <span><span class="vn">${esc(v.nombre)}</span><br><span class="vs">${esc(gen ? (v.nota || (v.salida !== "—" ? "Con " + v.salida : "")) : [v.codigo, v.kw && v.kw !== "—" ? v.kw + " kW" : "", v.fases !== "—" ? v.fases : "", v.salida !== "—" ? v.salida : "", v.cable].filter(Boolean).join(" · "))}</span></span>
         <span class="vp">${v.precio ? conIva(v.precio) : "Consultar"}</span></label>`).join("")}</div></div>`;
     $("#pd-opts").onchange = updateVersion;
     updateVersion();
