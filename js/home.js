@@ -16,8 +16,15 @@
     const inUso = (m, u) => u === "min" ? !isAcc(m) : u === "exterior" ? isExt(m) : u === "accesorio" ? isAcc(m) : !isAcc(m) && !isExt(m) && tomas(m).has(u);
     document.querySelectorAll("[data-price]").forEach(el => {
       const u = el.dataset.price.replace(/^uso:/, "");
-      const ps = D.modelos.filter(m => inUso(m, u) && m.desde).map(m => m.desde);
-      if (ps.length) el.textContent = "desde " + eurIva(Math.min(...ps));
+      const ms = D.modelos.filter(m => inUso(m, u) && m.desde).sort((a, b) => a.desde - b.desde);
+      if (!ms.length) return;
+      const m = ms[0];
+      el.textContent = "desde " + eurIva(m.desde);
+      // La foto que acompaña al precio es la del producto que lo marca
+      const box = el.closest(".use") || (u === "min" && document.querySelector(".disc.d2"));
+      const pic = box && box.querySelector("img");
+      if (pic && m.imagen) pic.src = img(m.imagen);
+      if (box && box.matches(".disc")) { box.href = "catalogo.html#p-" + m.id; box.setAttribute("aria-label", "Ver " + m.marca + " " + m.modelo); pic.alt = "Cargador " + m.marca + " " + m.modelo; }
     });
   }
 
