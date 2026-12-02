@@ -1088,82 +1088,82 @@
  "v2c": [
   {
    "id": "V2C-01",
-   "producto": "Trydan · Trydan monofásico 7,4 kW (desde, cable 5 m)",
+   "producto": "Trydan · Trydan monofásico 7,4 kW (desde, cable 5 m) · Cable T2 o base",
    "pvp_con_iva": 782.39
   },
   {
    "id": "V2C-01",
-   "producto": "Trydan · Trydan trifásico 22 kW (desde, cable 5 m)",
+   "producto": "Trydan · Trydan trifásico 22 kW (desde, cable 5 m) · Cable T2 o base",
    "pvp_con_iva": 870.35
   },
   {
    "id": "V2C-02",
-   "producto": "Trydan Pro · Trydan Pro monofásico 7,4 kW (desde, cable 5 m)",
+   "producto": "Trydan Pro · Trydan Pro monofásico 7,4 kW (desde, cable 5 m) · Cable T2 o base",
    "pvp_con_iva": 1007.33
   },
   {
    "id": "V2C-02",
-   "producto": "Trydan Pro · Trydan Pro trifásico 22 kW (desde, cable 5 m)",
+   "producto": "Trydan Pro · Trydan Pro trifásico 22 kW (desde, cable 5 m) · Cable T2 o base",
    "pvp_con_iva": 1095.35
   },
   {
    "id": "V2C-03",
-   "producto": "Alva · Alva monofásico 2 × 7,4 kW (desde)",
+   "producto": "Alva · Alva monofásico 2 × 7,4 kW (desde) · Cables T2 o bases T2",
    "pvp_con_iva": 1566.95
   },
   {
    "id": "V2C-03",
-   "producto": "Alva · Alva trifásico 2 × 22 kW (desde)",
+   "producto": "Alva · Alva trifásico 2 × 22 kW (desde) · Cables T2 o bases T2",
    "pvp_con_iva": 1687.95
   },
   {
    "id": "V2C-04",
-   "producto": "Pole Pro de suelo con base · Monofásico · 7,4 kW · 1 toma",
+   "producto": "Pole Pro de suelo · Monofásico · 7,4 kW · 1 toma · Base T2",
    "pvp_con_iva": 3172.86
   },
   {
    "id": "V2C-04",
-   "producto": "Pole Pro de suelo con base · Trifásico · 22 kW · 1 toma",
+   "producto": "Pole Pro de suelo · Trifásico · 22 kW · 1 toma · Base T2",
    "pvp_con_iva": 3553.53
   },
   {
    "id": "V2C-04",
-   "producto": "Pole Pro de suelo con base · Monofásico · 2 tomas de 7,4 kW",
+   "producto": "Pole Pro de suelo · Monofásico · 2 tomas de 7,4 kW · 2 bases T2",
    "pvp_con_iva": 3416.8
   },
   {
    "id": "V2C-04",
-   "producto": "Pole Pro de suelo con base · Trifásico · 2 tomas de 22 kW",
+   "producto": "Pole Pro de suelo · Trifásico · 2 tomas de 22 kW · 2 bases T2",
    "pvp_con_iva": 3782.94
   },
   {
-   "id": "V2C-04C",
-   "producto": "Pole Pro de suelo con cable · Monofásico · 2 tomas de 7,4 kW",
+   "id": "V2C-04",
+   "producto": "Pole Pro de suelo · Monofásico · 2 tomas de 7,4 kW · 2 cables de muelle T2",
    "pvp_con_iva": 3852.4
   },
   {
-   "id": "V2C-04C",
-   "producto": "Pole Pro de suelo con cable · Trifásico · 2 tomas de 22 kW",
+   "id": "V2C-04",
+   "producto": "Pole Pro de suelo · Trifásico · 2 tomas de 22 kW · 2 cables de muelle T2",
    "pvp_con_iva": 4218.54
   },
   {
    "id": "V2C-05",
-   "producto": "Pole Pro de pared con base · Monofásico · 2 tomas de 7,4 kW",
+   "producto": "Pole Pro de pared · Monofásico · 2 tomas de 7,4 kW · 2 bases T2",
    "pvp_con_iva": 2295.85
   },
   {
    "id": "V2C-05",
-   "producto": "Pole Pro de pared con base · Trifásico · 2 tomas de 22 kW",
+   "producto": "Pole Pro de pared · Trifásico · 2 tomas de 22 kW · 2 bases T2",
    "pvp_con_iva": 2668.05
   },
   {
-   "id": "V2C-05C",
-   "producto": "Pole Pro de pared con cable · Monofásico · 2 tomas de 7,4 kW",
+   "id": "V2C-05",
+   "producto": "Pole Pro de pared · Monofásico · 2 tomas de 7,4 kW · 2 cables de muelle T2",
    "pvp_con_iva": 2731.45
   },
   {
-   "id": "V2C-05C",
-   "producto": "Pole Pro de pared con cable · Trifásico · 2 tomas de 22 kW",
+   "id": "V2C-05",
+   "producto": "Pole Pro de pared · Trifásico · 2 tomas de 22 kW · 2 cables de muelle T2",
    "pvp_con_iva": 3103.65
   }
  ]
