@@ -327,6 +327,8 @@
     const vs = m.versiones || [];
     // Modelos genéricos: sin referencia; cable o base, largo y color se concretan en el presupuesto
     const gen = !isAcc(m) && vs.every(v => !v.codigo);
+    cur.vi = null;
+    if (gen && vs.length) return buildChips(m, vs);
     $("#pd-opts").innerHTML = `<div class="opt-group"><span class="lbl">${vs.length > 1 ? "Elige la opción" : "Opción"} <span class="hint">(${gen ? "desde, con IVA" : "precios con IVA"})</span></span><div class="vlist" role="radiogroup" aria-label="Versiones">${vs.map((v, i) => `
       <label class="vrow"><input type="radio" name="pd-v" value="${i}" ${i === cheapest(vs) ? "checked" : ""}>
         <span><span class="vn">${esc(v.nombre)}</span><br><span class="vs">${esc(gen ? (v.nota || (v.salida !== "—" ? "Con " + v.salida : "")) : [v.codigo, v.kw && v.kw !== "—" ? v.kw + " kW" : "", v.fases !== "—" ? v.fases : "", v.salida !== "—" ? v.salida : "", v.cable].filter(Boolean).join(" · "))}</span></span>
@@ -334,13 +336,64 @@
     $("#pd-opts").onchange = updateVersion;
     updateVersion();
   }
+  /* Selector por botones (como la tienda de V2C): red y potencia + toma de salida.
+     Las combinaciones que no existen salen desactivadas; el precio y la foto cambian con la elección. */
+  const redOf = v => {
+    const k = String(v.kw || "").split("+")[0].trim();
+    if (v.fases === "Mono") return `Monofásico ${k} kW`;
+    if (v.fases === "Tri") return `Trifásico ${k} kW`;
+    return `Mono o trifásico, hasta ${k.split("/").pop().trim()} kW`;
+  };
+  const salOf = v => {
+    const s = String(v.salida || ""), cab = /cable/i.test(s), bas = /base|socket/i.test(s), n = v.tomas === "2" ? 2 : 1;
+    if (cab && bas) return n === 2 ? "2 tomas (cable o base)" : "Cable o base Tipo 2";
+    if (cab) return n === 2 ? (/muelle/i.test(s) ? "2 cables de muelle" : "2 cables Tipo 2") : "1 cable Tipo 2";
+    if (/schuko/i.test(s)) return "Base Tipo 2 o Schuko + Tipo 2";
+    return n === 2 ? "2 bases Tipo 2" : "1 base Tipo 2";
+  };
+  function buildChips(m, vs) {
+    const reds = [...new Set(vs.map(redOf))], sals = [...new Set(vs.map(salOf))];
+    const find = (r, s) => vs.findIndex(v => redOf(v) === r && salOf(v) === s);
+    const best = cheapest(vs);
+    cur.chip = { r: redOf(vs[best]), s: salOf(vs[best]) };
+    const group = (title, key, list, pick, ok) => `<div class="opt-group"><span class="lbl">${title}</span><div class="chips-opt" role="radiogroup" aria-label="${title}">${list.map(x => {
+      const on = cur.chip[key] === x, dis = !ok(x);
+      return `<button type="button" class="chip-opt" role="radio" aria-checked="${on}" data-${key}="${esc(x)}"${dis ? ' disabled aria-disabled="true" title="No disponible con la otra opción elegida"' : ""}>${esc(x)}</button>`; }).join("")}</div></div>`;
+    const draw = () => {
+      $("#pd-opts").innerHTML = `<div class="opt-panel">
+        ${group("Tipo de red y potencia por toma", "r", reds, null, r => find(r, cur.chip.s) > -1 || vs.some(v => redOf(v) === r))}
+        ${group("Toma de salida", "s", sals, null, x => find(cur.chip.r, x) > -1)}
+        <p class="opt-note">${esc(vs[cur.vi].nota ? vs[cur.vi].nota + "." : "")}${m.marca === "V2C" ? "" : " El largo del cable, el color y la referencia exacta los concretamos en el presupuesto."}</p></div>`;
+    };
+    const choose = () => {
+      let i = find(cur.chip.r, cur.chip.s);
+      if (i < 0) { // la combinación no existe: la toma más barata disponible con esa red
+        const opts = vs.map((v, j) => [v, j]).filter(([v]) => redOf(v) === cur.chip.r).sort((a, b) => a[0].precio - b[0].precio);
+        i = opts[0][1]; cur.chip.s = salOf(vs[i]);
+      }
+      cur.vi = i; draw(); updateVersion();
+    };
+    $("#pd-opts").onclick = e => {
+      const b = e.target.closest(".chip-opt"); if (!b || b.disabled) return;
+      if (b.dataset.r) cur.chip.r = b.dataset.r; else cur.chip.s = b.dataset.s;
+      choose();
+      const again = $(`#pd-opts .chip-opt[data-${b.dataset.r ? "r" : "s"}="${CSS.escape(b.dataset.r || b.dataset.s)}"]`); if (again) again.focus();
+    };
+    $("#pd-opts").onkeydown = e => { // flechas dentro de cada grupo, como un grupo de radios
+      const b = e.target.closest(".chip-opt"); if (!b || !/Arrow(Left|Right|Up|Down)/.test(e.key)) return;
+      const all = [...b.parentElement.querySelectorAll(".chip-opt:not([disabled])")], k = all.indexOf(b);
+      const n = all[(k + (/Right|Down/.test(e.key) ? 1 : -1) + all.length) % all.length]; if (n) { e.preventDefault(); n.click(); }
+    };
+    $("#pd-opts").onchange = null;
+    choose();
+  }
   function cheapest(vs) {
     let best = 0, p = Infinity;
     vs.forEach((v, i) => { if (v.precio && v.precio < p) { p = v.precio; best = i; } });
     return best;
   }
   function updateVersion() {
-    const i = +($('input[name="pd-v"]:checked') || { value: 0 }).value;
+    const i = cur.vi != null ? cur.vi : +($('input[name="pd-v"]:checked') || { value: 0 }).value;
     const v = cur.m.versiones[i];
     cur.sel = { version: v ? v.nombre : "", codigo: v ? v.codigo : "", precio: v ? v.precio : null, fases: v ? v.fases : "",
       detalle: v ? [v.kw && v.kw !== "—" ? v.kw + " kW" : "", v.fases !== "—" ? v.fases : "", v.salida !== "—" ? v.salida : "", v.cable].filter(Boolean).join(" · ") : "" };
@@ -364,9 +417,9 @@
     const prune = () => { const F = conf.fases[cur.cfg.fase]; let ch = true; while (ch) { ch = false; [...cur.cfg.extras].forEach(i => { if (!avail(F, i) || !reqOk(F, F.extras[i])) { cur.cfg.extras.delete(i); ch = true; } }); } };
     const draw = () => {
       const F = conf.fases[cur.cfg.fase];
-      $("#pd-opts").innerHTML = `
-        <div class="opt-group"><span class="lbl">Tipo de red y potencia <span class="hint">(precios con IVA)</span></span><div class="opts">${fases.map(f => `<button type="button" class="opt" data-fase="${esc(f)}" aria-pressed="${f === cur.cfg.fase}">${esc(f)}<small>${conf.fases[f].base ? conIva(conf.fases[f].base) : "Consultar"}</small></button>`).join("")}</div></div>
-        <div class="opt-group"><span class="lbl">Cable o base</span><div class="opts">${F.salidas.map((s, i) => `<button type="button" class="opt" data-sal="${i}" aria-pressed="${i === cur.cfg.salida}">${esc(s.nombre.replace("Socket (base)", "Base Tipo 2"))}<small>${s.delta === 0 ? "Incluido" : s.delta == null ? "Consultar" : (s.delta > 0 ? "+" : "") + conIva(s.delta)}</small></button>`).join("")}</div></div>
+      $("#pd-opts").innerHTML = `<div class="opt-panel">
+        <div class="opt-group"><span class="lbl">Tipo de red y potencia <span class="hint">(con IVA)</span></span><div class="opts">${fases.map(f => `<button type="button" class="opt" data-fase="${esc(f)}" aria-pressed="${f === cur.cfg.fase}">${esc(f)}<small>${conf.fases[f].base ? conIva(conf.fases[f].base) : "Consultar"}</small></button>`).join("")}</div></div>
+        <div class="opt-group"><span class="lbl">Cable o base</span><div class="opts">${F.salidas.map((s, i) => `<button type="button" class="opt" data-sal="${i}" aria-pressed="${i === cur.cfg.salida}">${esc(s.nombre.replace("Socket (base)", "Base Tipo 2"))}<small>${s.delta === 0 ? "Incluido" : s.delta == null ? "Consultar" : (s.delta > 0 ? "+" : "") + conIva(s.delta)}</small></button>`).join("")}</div></div></div>
         ${F.extras.some((x, i) => avail(F, i)) ? `<div class="opt-group"><span class="lbl">Extras</span>${F.extras.map((x, i) => avail(F, i) ? `<label class="xrow"><input type="checkbox" data-ext="${i}" ${cur.cfg.extras.has(i) ? "checked" : ""} ${reqOk(F, x) ? "" : "disabled"}><span>${esc(x.nombre)}${x.nota ? `<small class="hint" style="display:block">${esc(x.nota)}</small>` : ""}</span><span class="vp">${xPrice(F, x) != null ? "+" + conIva(xPrice(F, x)) : "Consultar"}</span></label>` : "").join("")}</div>` : ""}
         ${acc.length ? `<details class="acc"><summary>Accesorios V2C (opcional)</summary><div class="xlist">${acc.map((a, i) => `<label class="xrow"><input type="checkbox" data-acc="${i}" ${cur.cfg.acc.has(i) ? "checked" : ""}><span>${esc(a.nombre)}</span><span class="vp">${a.precio != null ? "+" + conIva(a.precio) : "Consultar"}</span></label>`).join("")}</div></details>` : ""}`;
       calc();
