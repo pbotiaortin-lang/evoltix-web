@@ -1,0 +1,1170 @@
+{
+ "generado": "2026-12-02",
+ "fuente_novelec": "https://www.gruponovelec.com/productos/electricidad/cargadores-para-coche-electrico-%7c-puntos-de-recarga-profesionales-b2b/c/4-1-28",
+ "fuente_v2c": "https://v2charge.com/store/es/",
+ "nota": "Novelec: PVP del fabricante sin IVA. V2C: precio de su tienda con IVA. Cada referencia indica la tarjeta del catálogo (id) a la que pertenece.",
+ "novelec": [
+  {
+   "ref": "V25570",
+   "id": "CIR-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 670
+  },
+  {
+   "ref": "V25530",
+   "id": "CIR-01C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 813
+  },
+  {
+   "ref": "V25540",
+   "id": "CIR-01",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 762
+  },
+  {
+   "ref": "V25560",
+   "id": "CIR-01C",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 910.5
+  },
+  {
+   "ref": "V25070",
+   "id": "CIR-02",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 470
+  },
+  {
+   "ref": "V25030",
+   "id": "CIR-02C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 549
+  },
+  {
+   "ref": "V25080",
+   "id": "CIR-02",
+   "fases": "Tri",
+   "kw": "11",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 481
+  },
+  {
+   "ref": "V25090",
+   "id": "CIR-02C",
+   "fases": "Tri",
+   "kw": "11",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 575
+  },
+  {
+   "ref": "V27544",
+   "id": "CIR-03",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 2115.75
+  },
+  {
+   "ref": "V27644",
+   "id": "CIR-03",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 2357.25
+  },
+  {
+   "ref": "V27622",
+   "id": "CIR-03C",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 cables T2",
+   "pvp_sin_iva": 2556.75
+  },
+  {
+   "ref": "V2744000000C2",
+   "id": "CIR-04",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1637.48
+  },
+  {
+   "ref": "V27344",
+   "id": "CIR-04",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 2308.43
+  },
+  {
+   "ref": "V27322",
+   "id": "CIR-04C",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 cables T2",
+   "pvp_sin_iva": 2512.65
+  },
+  {
+   "ref": "V27070",
+   "id": "CIR-10",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 695.3
+  },
+  {
+   "ref": "V27040",
+   "id": "CIR-10B",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 756.65
+  },
+  {
+   "ref": "V27030",
+   "id": "CIR-10",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 792.44
+  },
+  {
+   "ref": "K1PLP4-0-2-2-9-002",
+   "id": "WAL-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 795
+  },
+  {
+   "ref": "K1PLP4-0-2-4-9-002",
+   "id": "WAL-01",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 935
+  },
+  {
+   "ref": "PPR1-0-2-2-K-002",
+   "id": "WAL-02",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 830
+  },
+  {
+   "ref": "PPR1-M-2-2-K-002",
+   "id": "WAL-02",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 930
+  },
+  {
+   "ref": "PPR2-W-2-2-K-002",
+   "id": "WAL-04",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 810
+  },
+  {
+   "ref": "PPR2-W-2-4-K-002",
+   "id": "WAL-04",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 850
+  },
+  {
+   "ref": "OB94U720HA1",
+   "id": "ORB-01",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1346.7
+  },
+  {
+   "ref": "OB94U220HA1",
+   "id": "ORB-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1134.6
+  },
+  {
+   "ref": "OB94U120HA1",
+   "id": "ORB-03C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1174.3
+  },
+  {
+   "ref": "OB94U1G0HA1",
+   "id": "ORB-03C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1373.75
+  },
+  {
+   "ref": "OB94U1205A1",
+   "id": "ORB-03C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1488.5
+  },
+  {
+   "ref": "OB94U1C0HA1",
+   "id": "ORB-03",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1158.25
+  },
+  {
+   "ref": "OB94U1C05A1",
+   "id": "ORB-03",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1472.45
+  },
+  {
+   "ref": "OB94U420HA1",
+   "id": "ORB-03C",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1346.7
+  },
+  {
+   "ref": "OB94U4209A1",
+   "id": "ORB-03C",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1542.7
+  },
+  {
+   "ref": "OB94U4C0HA1",
+   "id": "ORB-03",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1302.65
+  },
+  {
+   "ref": "OB94U4C09A2",
+   "id": "ORB-03",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1554.3
+  },
+  {
+   "ref": "OB94U1C0HA2",
+   "id": "ORB-03",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1213.9
+  },
+  {
+   "ref": "OB94U4C0HA2",
+   "id": "ORB-03",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1358.3
+  },
+  {
+   "ref": "OB94P7CCKC2",
+   "id": "ORB-02",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 2540.95
+  },
+  {
+   "ref": "OB94P2CCHA2",
+   "id": "ORB-02",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 1941.85
+  },
+  {
+   "ref": "OB94S220HA1",
+   "id": "ORB-04",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1134.6
+  },
+  {
+   "ref": "0640142-000",
+   "id": "SIM-01C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1401.86
+  },
+  {
+   "ref": "0640142-100",
+   "id": "SIM-01C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1555.91
+  },
+  {
+   "ref": "0641142-000",
+   "id": "SIM-01C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1605.2
+  },
+  {
+   "ref": "0641142-100",
+   "id": "SIM-01C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1759.25
+  },
+  {
+   "ref": "0640122-000",
+   "id": "SIM-01C",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1602.12
+  },
+  {
+   "ref": "0640122-100",
+   "id": "SIM-01C",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1756.17
+  },
+  {
+   "ref": "0641122-000",
+   "id": "SIM-01C",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1805.47
+  },
+  {
+   "ref": "0641122-100",
+   "id": "SIM-01C",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1959.52
+  },
+  {
+   "ref": "0640141-000",
+   "id": "SIM-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1278.62
+  },
+  {
+   "ref": "0640141-100",
+   "id": "SIM-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1432.67
+  },
+  {
+   "ref": "0641141-000",
+   "id": "SIM-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1481.96
+  },
+  {
+   "ref": "0641141-100",
+   "id": "SIM-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1636.01
+  },
+  {
+   "ref": "0640341-000",
+   "id": "SIM-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Schuko + base T2",
+   "pvp_sin_iva": 1535.37
+  },
+  {
+   "ref": "0640341-100",
+   "id": "SIM-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Schuko + base T2",
+   "pvp_sin_iva": 1689.42
+  },
+  {
+   "ref": "0641341-000",
+   "id": "SIM-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Schuko + base T2",
+   "pvp_sin_iva": 1738.71
+  },
+  {
+   "ref": "0641341-100",
+   "id": "SIM-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Schuko + base T2",
+   "pvp_sin_iva": 1892.76
+  },
+  {
+   "ref": "0640121-000",
+   "id": "SIM-01",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1478.88
+  },
+  {
+   "ref": "0640121-100",
+   "id": "SIM-01",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1632.93
+  },
+  {
+   "ref": "0641121-000",
+   "id": "SIM-01",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1682.23
+  },
+  {
+   "ref": "0641121-100",
+   "id": "SIM-01",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1836.28
+  },
+  {
+   "ref": "0640321-000",
+   "id": "SIM-01",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Schuko + base T2",
+   "pvp_sin_iva": 1735.63
+  },
+  {
+   "ref": "0641321-000",
+   "id": "SIM-01",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Schuko + base T2",
+   "pvp_sin_iva": 1938.98
+  },
+  {
+   "ref": "EVH5A07N2C5",
+   "id": "SCH-01",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 792.76
+  },
+  {
+   "ref": "EVH5A22N2S",
+   "id": "SCH-01B",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 883.84
+  },
+  {
+   "ref": "EVB4S22N40",
+   "id": "SCH-02",
+   "fases": "Mono / Tri",
+   "kw": "7,4 / 11 / 22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 973.88
+  },
+  {
+   "ref": "EVB4S22NC0",
+   "id": "SCH-02C",
+   "fases": "Mono / Tri",
+   "kw": "7,4 / 11 / 22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1037.66
+  },
+  {
+   "ref": "EVB3S07NCAM",
+   "id": "SCH-03",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1905.88
+  },
+  {
+   "ref": "V106B3",
+   "id": "CIR-20",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 4270
+  },
+  {
+   "ref": "06B1042-000",
+   "id": "SIM-30",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 640
+  },
+  {
+   "ref": "06B1042-400",
+   "id": "SIM-30",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 780
+  },
+  {
+   "ref": "06C1041-000",
+   "id": "SIM-40",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 715
+  },
+  {
+   "ref": "06C1041-100",
+   "id": "SIM-40",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 780
+  },
+  {
+   "ref": "06C0141-000",
+   "id": "SIM-40",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 805
+  },
+  {
+   "ref": "06C0141-100",
+   "id": "SIM-40",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 865
+  },
+  {
+   "ref": "06C1021-000",
+   "id": "SIM-40",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 785
+  },
+  {
+   "ref": "06C1021-200",
+   "id": "SIM-40",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 885
+  },
+  {
+   "ref": "06C0221-000",
+   "id": "SIM-40",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 905
+  },
+  {
+   "ref": "06C1042-000",
+   "id": "SIM-40C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 755
+  },
+  {
+   "ref": "06C1042-400",
+   "id": "SIM-40C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 855
+  },
+  {
+   "ref": "06C0142-000",
+   "id": "SIM-40C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 840
+  },
+  {
+   "ref": "06C0142-300",
+   "id": "SIM-40C",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 930
+  },
+  {
+   "ref": "06C1022-000",
+   "id": "SIM-40C",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 830
+  },
+  {
+   "ref": "06C1022-200",
+   "id": "SIM-40C",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 930
+  },
+  {
+   "ref": "06C0222-000",
+   "id": "SIM-40C",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 950
+  },
+  {
+   "ref": "0660141-000",
+   "id": "SIM-XE",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1207.85
+  },
+  {
+   "ref": "0660141-100",
+   "id": "SIM-XE",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1329.65
+  },
+  {
+   "ref": "0660341-000",
+   "id": "SIM-XE",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Schuko + base T2",
+   "pvp_sin_iva": 1461.6
+  },
+  {
+   "ref": "0660341-100",
+   "id": "SIM-XE",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Schuko + base T2",
+   "pvp_sin_iva": 1583.4
+  },
+  {
+   "ref": "0660121-000",
+   "id": "SIM-XE",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1421
+  },
+  {
+   "ref": "0660121-100",
+   "id": "SIM-XE",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Base T2",
+   "pvp_sin_iva": 1542.8
+  },
+  {
+   "ref": "0660321-000",
+   "id": "SIM-XE",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Schuko + base T2",
+   "pvp_sin_iva": 1674.75
+  },
+  {
+   "ref": "0660231-000",
+   "id": "SIM-XE",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 1755.95
+  },
+  {
+   "ref": "0660231-100",
+   "id": "SIM-XE",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 1999.55
+  },
+  {
+   "ref": "0660211-000",
+   "id": "SIM-XE",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 2141.65
+  },
+  {
+   "ref": "0660142-000",
+   "id": "SIM-XEC",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1294.13
+  },
+  {
+   "ref": "0660142-100",
+   "id": "SIM-XEC",
+   "fases": "Mono",
+   "kw": "7,4",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1415.93
+  },
+  {
+   "ref": "0660122-000",
+   "id": "SIM-XEC",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1507.28
+  },
+  {
+   "ref": "0660122-100",
+   "id": "SIM-XEC",
+   "fases": "Tri",
+   "kw": "22",
+   "tomas": "1",
+   "salida": "Cable T2",
+   "pvp_sin_iva": 1629.08
+  },
+  {
+   "ref": "0660232-000",
+   "id": "SIM-XEC",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 cables T2",
+   "pvp_sin_iva": 1928.5
+  },
+  {
+   "ref": "0660232-100",
+   "id": "SIM-XEC",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 cables T2",
+   "pvp_sin_iva": 2172.1
+  },
+  {
+   "ref": "0660212-000",
+   "id": "SIM-XEC",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 cables T2",
+   "pvp_sin_iva": 2314.2
+  },
+  {
+   "ref": "0630231-100",
+   "id": "SIM-NE",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 3067.66
+  },
+  {
+   "ref": "0631231-100",
+   "id": "SIM-NE",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 3270.6
+  },
+  {
+   "ref": "0631231-300",
+   "id": "SIM-NE",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 3713.37
+  },
+  {
+   "ref": "0630231-107",
+   "id": "SIM-NE",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 4382.46
+  },
+  {
+   "ref": "0630211-100",
+   "id": "SIM-NE",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 3499.17
+  },
+  {
+   "ref": "0631211-100",
+   "id": "SIM-NE",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 3702.1
+  },
+  {
+   "ref": "0631211-300",
+   "id": "SIM-NE",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 4144.87
+  },
+  {
+   "ref": "0630211-107",
+   "id": "SIM-NE",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 4813.97
+  },
+  {
+   "ref": "0630232-100",
+   "id": "SIM-NEC",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 cables T2",
+   "pvp_sin_iva": 3516.59
+  },
+  {
+   "ref": "0631232-100",
+   "id": "SIM-NEC",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 cables T2",
+   "pvp_sin_iva": 3719.52
+  },
+  {
+   "ref": "0631233-100",
+   "id": "SIM-NEC",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 cables T2",
+   "pvp_sin_iva": 3811.78
+  },
+  {
+   "ref": "0630212-100",
+   "id": "SIM-NEC",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 cables T2",
+   "pvp_sin_iva": 3948.09
+  },
+  {
+   "ref": "0631212-100",
+   "id": "SIM-NEC",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 cables T2",
+   "pvp_sin_iva": 4151.03
+  },
+  {
+   "ref": "0631213-100",
+   "id": "SIM-NEC",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 cables T2",
+   "pvp_sin_iva": 4243.27
+  },
+  {
+   "ref": "0620231-107",
+   "id": "SIM-NC",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 4863.74
+  },
+  {
+   "ref": "0621231-107",
+   "id": "SIM-NC",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 5069.44
+  },
+  {
+   "ref": "0621231-307",
+   "id": "SIM-NC",
+   "fases": "Mono",
+   "kw": "7,4 + 7,4",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 5518.26
+  },
+  {
+   "ref": "0620211-107",
+   "id": "SIM-NC",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 5301.13
+  },
+  {
+   "ref": "0621211-107",
+   "id": "SIM-NC",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 5506.82
+  },
+  {
+   "ref": "0621211-307",
+   "id": "SIM-NC",
+   "fases": "Tri",
+   "kw": "22 + 22",
+   "tomas": "2",
+   "salida": "2 bases T2",
+   "pvp_sin_iva": 5955.64
+  }
+ ],
+ "v2c": [
+  {
+   "id": "V2C-01",
+   "producto": "Trydan · Trydan monofásico 7,4 kW (desde, cable 5 m)",
+   "pvp_con_iva": 782.39
+  },
+  {
+   "id": "V2C-01",
+   "producto": "Trydan · Trydan trifásico 22 kW (desde, cable 5 m)",
+   "pvp_con_iva": 870.35
+  },
+  {
+   "id": "V2C-02",
+   "producto": "Trydan Pro · Trydan Pro monofásico 7,4 kW (desde, cable 5 m)",
+   "pvp_con_iva": 1007.33
+  },
+  {
+   "id": "V2C-02",
+   "producto": "Trydan Pro · Trydan Pro trifásico 22 kW (desde, cable 5 m)",
+   "pvp_con_iva": 1095.35
+  },
+  {
+   "id": "V2C-03",
+   "producto": "Alva · Alva monofásico 2 × 7,4 kW (desde)",
+   "pvp_con_iva": 1566.95
+  },
+  {
+   "id": "V2C-03",
+   "producto": "Alva · Alva trifásico 2 × 22 kW (desde)",
+   "pvp_con_iva": 1687.95
+  },
+  {
+   "id": "V2C-04",
+   "producto": "Pole Pro de suelo con base · Monofásico · 7,4 kW · 1 toma",
+   "pvp_con_iva": 3172.86
+  },
+  {
+   "id": "V2C-04",
+   "producto": "Pole Pro de suelo con base · Trifásico · 22 kW · 1 toma",
+   "pvp_con_iva": 3553.53
+  },
+  {
+   "id": "V2C-04",
+   "producto": "Pole Pro de suelo con base · Monofásico · 2 tomas de 7,4 kW",
+   "pvp_con_iva": 3416.8
+  },
+  {
+   "id": "V2C-04",
+   "producto": "Pole Pro de suelo con base · Trifásico · 2 tomas de 22 kW",
+   "pvp_con_iva": 3782.94
+  },
+  {
+   "id": "V2C-04C",
+   "producto": "Pole Pro de suelo con cable · Monofásico · 2 tomas de 7,4 kW",
+   "pvp_con_iva": 3852.4
+  },
+  {
+   "id": "V2C-04C",
+   "producto": "Pole Pro de suelo con cable · Trifásico · 2 tomas de 22 kW",
+   "pvp_con_iva": 4218.54
+  },
+  {
+   "id": "V2C-05",
+   "producto": "Pole Pro de pared con base · Monofásico · 2 tomas de 7,4 kW",
+   "pvp_con_iva": 2295.85
+  },
+  {
+   "id": "V2C-05",
+   "producto": "Pole Pro de pared con base · Trifásico · 2 tomas de 22 kW",
+   "pvp_con_iva": 2668.05
+  },
+  {
+   "id": "V2C-05C",
+   "producto": "Pole Pro de pared con cable · Monofásico · 2 tomas de 7,4 kW",
+   "pvp_con_iva": 2731.45
+  },
+  {
+   "id": "V2C-05C",
+   "producto": "Pole Pro de pared con cable · Trifásico · 2 tomas de 22 kW",
+   "pvp_con_iva": 3103.65
+  }
+ ]
+}
