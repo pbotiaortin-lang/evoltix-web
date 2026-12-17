@@ -24,7 +24,7 @@
       const box = el.closest(".use") || (u === "min" && document.querySelector(".disc.d2"));
       const pic = box && box.querySelector("img");
       if (pic && m.imagen) pic.src = img(m.imagen);
-      if (box && box.matches(".disc")) { box.href = "catalogo.html#p-" + m.id; box.setAttribute("aria-label", "Ver " + m.marca + " " + m.modelo); pic.alt = "Cargador " + m.marca + " " + m.modelo; }
+      if (box && box.matches(".disc")) { box.href = "/catalogo#p-" + m.id; box.setAttribute("aria-label", "Ver " + m.marca + " " + m.modelo); pic.alt = "Cargador " + m.marca + " " + m.modelo; }
     });
   }
 
@@ -62,7 +62,7 @@
     const tomas = m => { const s = new Set(); [m.tomas, ...m.versiones.map(v => v.tomas)].forEach(t => (String(t || "").match(/\d+/g) || []).forEach(n => s.add(n))); return [...s].sort(); };
     const tipo = m => isExt(m) ? "Torre de exterior" : (t => t.length > 1 ? t.join(" o ") + " tomas" : t[0] === "1" ? "1 toma" : t[0] + " tomas")(tomas(m));
     const ms = D.modelos.filter(m => !isAcc(m) && m.imagen);
-    rail.innerHTML = ms.map(m => `<li><a class="pcard" href="catalogo.html#p-${esc(m.id)}">
+    rail.innerHTML = ms.map(m => `<li><a class="pcard" href="/catalogo#p-${esc(m.id)}">
       <span class="ph"><img src="${img(m.imagen)}" alt="" loading="lazy" width="500" height="500"></span>
       <small>${esc(m.marca)} · ${esc(tipo(m))}</small><b>${esc(m.modelo)}</b><span class="kw">${esc(m.potencias)} kW</span>
       <span class="pr">${m.desde ? `<strong>${m.versiones.length > 1 ? "desde " : ""}${eurIva(m.desde)}</strong><small>IVA incluido · ${eur(m.desde)} sin IVA · instalación aparte</small>` : `<strong>Consultar precio</strong><small>Te lo damos en el presupuesto</small>`}</span></a></li>`).join("");
@@ -100,7 +100,7 @@
   const box = $("featured");
   if (box && D) {
     const ids = (box.dataset.ids || "").split(",");
-    box.innerHTML = ids.map(model).filter(Boolean).map(m => `<li><a class="use" href="catalogo.html#p-${m.id}">
+    box.innerHTML = ids.map(model).filter(Boolean).map(m => `<li><a class="use" href="/catalogo#p-${m.id}">
         <span class="ph">${m.imagen ? `<img src="${img(m.imagen)}" alt="" loading="lazy" width="500" height="500">` : ""}</span>
         <small>${esc(m.marca)}</small><b>${esc(m.modelo)}</b>
         <span class="row"><span>${m.desde ? `desde ${eurIva(m.desde)}` : "Consultar"}</span><span class="go" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow"/></svg></span></span></a></li>`).join("");
