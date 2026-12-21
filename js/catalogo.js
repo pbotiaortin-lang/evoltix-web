@@ -45,12 +45,52 @@
 
   const state = { ambito: "todos", uso: "todos", marca: "todas", fase: "todas", extra: new Set(), orden: "rel", q: "" };
   const norm = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const hay = m => norm([m.marca, m.modelo, m.categoria, m.descripcion, m.conectividad, ...m.versiones.map(v => v.nombre + " " + v.codigo)].join(" "));
+  /* ---------- Búsqueda: tolera errores y tildes; entiende potencia (7,4 kW), tomas (2 tomas), red, salida y prestaciones ---------- */
+  const kwsOf = m => (String(m.potencias || "").replace(/\d+\s*×\s*/g, "").match(/\d+(?:,\d+)?/g) || []).map(x => parseFloat(x.replace(",", ".")));
+  const kwMax = m => Math.max(0, ...kwsOf(m)), kwMin = m => Math.min(...kwsOf(m));
+  const salidas = m => [m.salida, ...m.versiones.map(v => v.salida)].join(" ");
+  const TOK = new Map();
+  const tokensOf = m => {
+    if (TOK.has(m.id)) return TOK.get(m.id);
+    const t = [m.marca, m.modelo, m.categoria, m.descripcion, m.conectividad, salidas(m), ...m.versiones.flatMap(v => [v.nombre, v.codigo]),
+      /Mono/.test(m.fases) ? "monofasico monofasica mono" : "", /Tri/.test(m.fases) ? "trifasico trifasica tri" : "",
+      /cable|muelle/i.test(salidas(m)) ? "cable manguera" : "", /base/i.test(salidas(m)) ? "base enchufe" : "",
+      m.solar ? "solar placas fotovoltaica excedentes" : "", m.balanceo ? "balanceo dinamico reparto potencia contratada" : "",
+      m.rfid ? "rfid tarjeta" : "", m.ocpp ? "ocpp" : "", m.mid ? "mid contador" : "", m.protecciones ? "protecciones diferencial" : "",
+      isExt(m) ? "torre poste exterior" : "", isAcc(m) ? "accesorio accesorios" : "", tomasOf(m).has("2") ? "doble dos" : "", ...(m.tags || [])].join(" ");
+    const r = [...new Set(norm(t).split(/[^a-z0-9]+/).filter(Boolean))]; TOK.set(m.id, r); return r;
+  };
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    let p = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
+    return p[b.length];
+  }
+  const SIN = new Set("de del con el la los las para y o un una que en mi cargador cargadores coche electrico punto recarga".split(" "));
+  const NUM = { una: "1", un: "1", uno: "1", dos: "2" };
+  function parseQ(q) {
+    const o = { kw: [], tomas: null, words: [] };
+    let t = norm(q).replace(/(\d)\s*[.,]\s*(\d)/g, "$1,$2");
+    t = t.replace(/(\d+(?:,\d+)?)\s*(?:kw|kilovatios?|kilowatios?)\b/g, (_, n) => { o.kw.push(parseFloat(n.replace(",", "."))); return " "; });
+    t = t.replace(/\b(\d|una|un|uno|dos)\s*(?:tomas?|coches?|plazas?|conectores?|salidas?)\b/g, (_, n) => { o.tomas = NUM[n] || n; return " "; });
+    t.split(/[^a-z0-9,]+/).filter(w => w && !SIN.has(w)).forEach(w => /^\d+,\d+$/.test(w) ? o.kw.push(parseFloat(w.replace(",", "."))) : o.words.push(w));
+    return o;
+  }
+  const wordHits = (w, m) => {
+    const toks = tokensOf(m);
+    if (/^\d+$/.test(w)) return toks.includes(w) || kwsOf(m).includes(+w);
+    const tol = w.length >= 7 ? 2 : w.length >= 4 ? 1 : 0;
+    return toks.some(t => t.startsWith(w) || (tol && (lev(w, t) <= tol || (t.length > w.length && lev(w, t.slice(0, w.length)) <= tol))));
+  };
+  const qMatch = (m, P) => P.words.every(w => wordHits(w, m)) && P.kw.every(k => kwsOf(m).some(x => Math.abs(x - k) < .05)) && (!P.tomas || tomasOf(m).has(P.tomas));
+  // Relevancia con búsqueda: primero lo que coincide en marca o modelo
+  const qScore = (m, P) => P.words.reduce((n, w) => n + (norm(m.marca + " " + m.modelo).split(/[^a-z0-9]+/).some(t => t.startsWith(w)) ? 2 : 0), 0);
+  let QP = parseQ("");
   const cmp = new Set();
 
   /* ---------- Filtros ---------- */
   function matchExcept(m, skip) {
-    if (state.q && !norm(state.q).split(/\s+/).every(w => hay(m).includes(w))) return false;
+    if (state.q && !qMatch(m, QP)) return false;
     if (!inAmbito(m)) return false;
     if (skip !== "uso" && !inUso(m, state.uso)) return false;
     if (skip !== "marca" && state.marca !== "todas" && m.marca !== state.marca) return false;
@@ -129,23 +169,52 @@
       });
     });
     $("#f-orden").addEventListener("change", e => { state.orden = e.target.value; render(); });
-    const q = $("#q"); let tq;
-    if (q) q.addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(() => { state.q = q.value.trim(); render(); }, 120); });
+    const q = $("#q"), sug = $("#sug"), clr = $("#q-clear"); let tq, act = -1;
+    const cerrarSug = () => { if (!sug) return; sug.hidden = true; act = -1; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); };
+    const pintarSug = () => {
+      if (!sug) return;
+      const t = q.value.trim(); if (!t) return cerrarSug();
+      const P = parseQ(t), l = DATA.modelos.filter(m => qMatch(m, P)).sort((a, b) => isAcc(a) - isAcc(b) || qScore(b, P) - qScore(a, P)).slice(0, 6);
+      if (!l.length) return cerrarSug();
+      sug.innerHTML = l.map((m, i) => `<li role="option" id="sug-${i}" data-open="${esc(m.id)}" aria-selected="false"><span>${esc(m.marca)} <b>${esc(m.modelo)}</b></span><span class="sug-p">${m.desde ? conIva(m.desde) : ""}</span></li>`).join("");
+      sug.hidden = false; act = -1; q.setAttribute("aria-expanded", "true");
+    };
+    const marcar = i => {
+      const it = [...sug.querySelectorAll("li")]; if (!it.length) return;
+      act = (i + it.length) % it.length;
+      it.forEach((li, k) => li.setAttribute("aria-selected", k === act));
+      q.setAttribute("aria-activedescendant", it[act].id);
+    };
+    const buscar = () => { state.q = q.value.trim(); QP = parseQ(state.q); if (clr) clr.hidden = !state.q; render(); };
+    window.EVX_qReset = () => { QP = parseQ(""); if (clr) clr.hidden = true; cerrarSug(); };
+    if (q) {
+      q.addEventListener("input", () => { clearTimeout(tq); pintarSug(); tq = setTimeout(buscar, 120); });
+      q.addEventListener("keydown", e => {
+        const open = sug && !sug.hidden;
+        if (e.key === "ArrowDown" && open) { e.preventDefault(); marcar(act + 1); }
+        else if (e.key === "ArrowUp" && open) { e.preventDefault(); marcar(act - 1); }
+        else if (e.key === "Enter") { e.preventDefault(); clearTimeout(tq); buscar(); if (open && act >= 0) { const id = sug.querySelectorAll("li")[act].dataset.open; cerrarSug(); openProduct(id); } else { cerrarSug(); $("#count").scrollIntoView({ block: "nearest" }); } }
+        else if (e.key === "Escape") { if (open) cerrarSug(); else if (q.value) { q.value = ""; buscar(); } }
+      });
+      q.addEventListener("blur", () => setTimeout(cerrarSug, 150));
+      if (sug) sug.addEventListener("mousedown", e => { const li = e.target.closest("[data-open]"); if (!li) return; e.preventDefault(); clearTimeout(tq); buscar(); cerrarSug(); openProduct(li.dataset.open); });
+      if (clr) clr.addEventListener("click", () => { q.value = ""; buscar(); cerrarSug(); q.focus(); });
+    }
     $("#chips-on") && $("#chips-on").addEventListener("click", e => {
       const b = e.target.closest("[data-clear]"); if (!b) return;
       const [k, v] = b.dataset.clear.split(":");
       if (k === "all") return resetFilters();
-      if (k === "q") { state.q = ""; if (q) q.value = ""; }
+      if (k === "q") { state.q = ""; if (q) q.value = ""; window.EVX_qReset(); }
       else if (k === "ambito") state.ambito = "todos";
       else if (k === "extra") { state.extra.delete(v); document.querySelector(`[data-filter="extra"] [data-v="${v}"]`).setAttribute("aria-pressed", "false"); }
       else { state[k] = k === "uso" ? "todos" : "todas"; document.querySelectorAll(`[data-filter="${k}"] .fopt`).forEach(c => c.setAttribute("aria-pressed", ["todos", "todas"].includes(c.dataset.v))); }
       render();
     });
     const ft = document.querySelector(".f-toggle");
-    if (ft) ft.addEventListener("click", () => { const o = $("#filters").classList.toggle("open"); ft.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; });
+    if (ft) ft.addEventListener("click", () => { const o = $("#filters").classList.toggle("open"); ft.setAttribute("aria-expanded", o); });
     document.querySelectorAll("[data-f-close]").forEach(b => b.addEventListener("click", () => {
       $("#filters").classList.remove("open"); if (ft) { ft.setAttribute("aria-expanded", false); ft.focus({ preventScroll: true }); }
-      document.body.style.overflow = ""; (document.querySelector(".uso-chips") || $("#grid")).scrollIntoView({ block: "start", behavior: "instant" });
+      const top = $("#grid").getBoundingClientRect().top; if (top < 0 || top > innerHeight) $("#count").scrollIntoView({ block: "start", behavior: "instant" });
     }));
   }
   const pressUso = () => document.querySelectorAll('[data-filter="uso"] .fopt').forEach(c => c.setAttribute("aria-pressed", c.dataset.v === state.uso));
@@ -208,41 +277,41 @@
       <dt>Tomas</dt><dd>${esc(m.tomas)}</dd>
       <dt>Salida</dt><dd>${esc(salida)}</dd>`;
   }
+  const fasesTxt = f => /Mono/.test(f) && /Tri/.test(f) ? "mono o trifásico" : /Tri/.test(f) ? "trifásico" : /Mono/.test(f) ? "monofásico" : "";
+  const kwTxt = m => { const k = kwsOf(m); if (!k.length) return ""; const a = kwMin(m), b = kwMax(m), f = n => String(n).replace(".", ","); return (a === b ? f(b) : f(a) + " a " + f(b)) + "\u00a0kW"; };
   function card(m) {
-    const acc = isAcc(m), uso = usoTxt(m);
-    const nv = m.versiones.length, name = esc(m.marca + " " + m.modelo);
+    const acc = isAcc(m), nv = m.versiones.length, name = esc(m.marca + " " + m.modelo);
+    const datos = acc ? chips(m) : [isExt(m) ? "Torre de exterior" : "", kwTxt(m), tomasTxt(m), fasesTxt(m.fases), shortOut(m.salida)].filter(Boolean);
+    const desde = m.desde && m.hasta && m.hasta > m.desde;
     const price = m.desde
-      ? `<div class="price"><span class="from">${acc ? "Desde" : "Equipo desde"}</span><span class="amt">${conIva(m.desde)}</span><span class="iva">IVA incluido · ${eur(m.desde)} sin IVA${acc ? "" : " · instalación aparte"}</span></div>`
-      : `<div class="price ask"><span class="from">${acc ? "Precio" : "Precio del equipo"}</span><span class="amt">Consultar</span><span class="iva">Te lo indicamos en el presupuesto</span></div>`;
-    const cta = acc
-      ? `<button class="btn btn-secondary btn-sm" type="button" data-open="${esc(m.id)}">Ver detalles</button>`
-      : `<button class="btn btn-primary btn-sm" type="button" data-quote="${esc(m.id)}">${m.desde ? "Precio con instalación" : "Pedir precio"}</button>`;
-    return `<article class="card${acc ? " acc" : ""}${m.imagen ? "" : " no-img"}">
-      <button class="media" type="button" data-open="${esc(m.id)}" aria-label="Ver ficha de ${name}">${media(m)}${isExt(m) ? `<span class="badge">${esc(uso)}</span>` : ""}</button>
-      <div class="body">
-        <div class="ttl"><div class="brand">${esc(m.marca)}</div><h3><button type="button" class="t-link" data-open="${esc(m.id)}">${esc(m.modelo)}</button></h3></div>
-        ${acc ? "" : `<p class="kw"><b>${esc(m.potencias)}</b> kW</p>`}
-        <ul class="chips" aria-label="Características">${chips(m).map(c => `<li>${esc(c)}</li>`).join("")}</ul>
-        ${acc ? "" : feats(m)}
-        <div class="buy">${price}${cta}</div>
-        ${acc ? "" : `<div class="foot">
-          <button class="lnk" type="button" data-open="${esc(m.id)}">${nv === 1 ? "Ver ficha" : `Ver ${nv} opciones`}<span aria-hidden="true"> →</span></button>
-          <label class="cmp-l"><input type="checkbox" data-cmp="${esc(m.id)}" ${cmp.has(m.id) ? "checked" : ""}> Comparar</label>
-        </div>`}
+      ? `<p class="tf-precio">${desde ? '<span class="tf-desde">desde</span> ' : ""}<b>${conIva(m.desde)}</b> <span class="tf-incl">IVA incl.</span></p>
+        <p class="tf-iva"><span>${eur(m.desde)} sin IVA</span>${acc ? "" : " · <span>instalación aparte</span>"}</p>`
+      : `<p class="tf-precio"><b>Consultar</b></p><p class="tf-iva">Te lo indicamos en el presupuesto</p>`;
+    return `<article class="tf${acc ? " acc" : ""}" id="m-${esc(m.id)}">
+      <button class="tf-ph" type="button" data-open="${esc(m.id)}" tabindex="-1" aria-hidden="true">${media(m)}</button>
+      <div class="tf-tx">
+        <p class="tf-marca">${esc(m.marca)}</p>
+        <h3 class="tf-mod">${esc(m.modelo)}</h3>
+        <p class="tf-pot">${datos.map(d => `<span>${esc(d)}</span>`).join(" · ")}</p>
+        ${price}
+        <button class="tf-btn" type="button" data-open="${esc(m.id)}">${nv > 1 ? "Ver opciones" : "Ver ficha"}<span class="visually-hidden"> de ${name}</span></button>
+        ${acc ? "" : `<label class="cmp-l tf-cmp"><input type="checkbox" data-cmp="${esc(m.id)}" ${cmp.has(m.id) ? "checked" : ""}> Comparar</label>`}
       </div></article>`;
   }
 
   function render() {
     let list = DATA.modelos.filter(m => match(m) && (state.uso === "todos" ? true : true));
     if (state.uso === "todos") list.sort((a, b) => isAcc(a) - isAcc(b));
+    if (state.q && state.orden === "rel") list = [...list].sort((a, b) => isAcc(a) - isAcc(b) || qScore(b, QP) - qScore(a, QP));
+    if (state.orden === "pot") list = [...list].sort((a, b) => isAcc(a) - isAcc(b) || kwMax(b) - kwMax(a) || (a.desde ?? 1e9) - (b.desde ?? 1e9));
     if (state.orden === "asc") list = [...list].sort((a, b) => isAcc(a) - isAcc(b) || (a.desde ?? 1e9) - (b.desde ?? 1e9));
     if (state.orden === "desc") list = [...list].sort((a, b) => isAcc(a) - isAcc(b) || (b.desde ?? -1) - (a.desde ?? -1));
     const ch = list.filter(m => !isAcc(m)), ac = list.filter(isAcc);
-    const sep = (t, p) => `<div class="grid-sep"><span class="eyebrow">${t}</span><p>${p}</p></div>`;
+    const sep = (t, p) => `<div class="grid-sep"><p class="sep-t">${t}</p><p>${p}</p></div>`;
     const sec = (items, t, p, show) => items.length ? (show ? sep(t, p) : "") + items.map(card).join("") : "";
     const wall = ch.filter(m => !isExt(m)), ext = ch.filter(isExt);
     let html = "";
-    if (state.uso === "todos") {
+    if (state.uso === "todos" && state.orden === "rel" && !state.q) {
       // En «Todos» se agrupan por tomas; los que tienen versiones de 1 y de 2 tomas van con los de 2
       const one = wall.filter(m => !tomasOf(m).has("2")), two = wall.filter(m => tomasOf(m).has("2"));
       html += sec(one, "Cargadores de 1 toma · un coche", "En tu garaje o en tu plaza del garaje comunitario: los mismos modelos valen para los dos casos.", true);
@@ -252,12 +321,21 @@
     if (ac.length && state.uso !== "accesorio") html += sep("Pedestales y accesorios", "Pedestales para instalar en suelo, tarjetas de acceso y cables de carga.");
     html += ac.map(card).join("");
     $("#grid").innerHTML = list.length ? html :
-      `<div class="empty"><b>${state.q ? `No encontramos «${esc(state.q)}»` : "Ningún cargador cumple todos esos filtros"}</b><p>Prueba con menos filtros o pregúntanos directamente: te decimos qué modelo encaja.</p><div class="empty-acts"><button class="btn btn-secondary btn-sm" type="button" id="reset-f">Quitar filtros</button><a class="btn btn-primary btn-sm" href="tel:+34671445832">Llamar al 671 44 58 32</a></div></div>`;
+      `<div class="empty"><b>${state.q ? `No encontramos «${esc(state.q)}»${hayFiltros() ? " con esos filtros" : ""}` : "Ningún cargador cumple todos esos filtros"}</b><p>Prueba con la potencia (7,4 kW, 22 kW), la marca o «2 tomas», o pregúntanos directamente: te decimos qué modelo encaja.</p>${alternativas()}<div class="empty-acts"><button class="btn btn-secondary btn-sm" type="button" id="reset-f">Quitar filtros</button><a class="btn btn-primary btn-sm" href="tel:+34671445832">Llamar al 671 44 58 32</a></div></div>`;
     $("#count").innerHTML = `<b>${ch.length}</b> ${ch.length === 1 ? "cargador" : "cargadores"}${ac.length ? ` · ${ac.length} ${ac.length === 1 ? "accesorio" : "accesorios"}` : ""}`;
     const r = $("#reset-f"); if (r) r.onclick = resetFilters;
     paintCounts(); chipsOn(); syncCmp();
     const fa = $("#f-apply"); if (fa) fa.textContent = list.length ? `Ver ${ch.length} ${ch.length === 1 ? "cargador" : "cargadores"}${ac.length ? " y " + ac.length + " accesorios" : ""}` : "Sin resultados: cambia los filtros";
     const ftb = document.querySelector(".f-toggle"); if (ftb) { const ucOn = document.querySelector(".uso-chips") && getComputedStyle(document.querySelector(".uso-chips")).display !== "none", n = (!ucOn && state.uso !== "todos") + (state.marca !== "todas") + (state.fase !== "todas") + state.extra.size; ftb.textContent = n ? `Filtros (${n})` : "Filtros"; }
+  }
+  const hayFiltros = () => state.uso !== "todos" || state.marca !== "todas" || state.fase !== "todas" || state.extra.size > 0;
+  // Sin resultados: los tres modelos que más se acercan a lo buscado
+  function alternativas() {
+    if (!state.q) return "";
+    const P = QP, sc = m => P.words.filter(w => wordHits(w, m)).length * 2 + P.kw.filter(k => kwsOf(m).some(x => Math.abs(x - k) < .05)).length * 2 + (P.tomas && tomasOf(m).has(P.tomas) ? 1 : 0);
+    const l = DATA.modelos.filter(m => !isAcc(m)).map(m => [m, sc(m)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || (a[0].desde ?? 1e9) - (b[0].desde ?? 1e9)).slice(0, 3);
+    const eco = !l.length, lista = eco ? DATA.modelos.filter(m => !isAcc(m) && m.desde).sort((a, b) => a.desde - b.desde).slice(0, 3).map(m => [m]) : l;
+    return lista.length ? `<p>${eco ? "Los más económicos del catálogo:" : "Lo más parecido:"}</p><ul class="empty-alt">${lista.map(([m]) => `<li><button type="button" class="tlink" data-open="${esc(m.id)}">${esc(m.marca + " " + m.modelo)}</button>${m.desde ? " · " + conIva(m.desde) : ""}</li>`).join("")}</ul>` : "";
   }
   function chipsOn() {
     const box = $("#chips-on"); if (!box) return;
@@ -273,7 +351,7 @@
     box.innerHTML = c.length ? c.map(([k, t]) => `<button type="button" class="chip-on" data-clear="${esc(k)}" aria-label="Quitar filtro ${esc(t)}">${esc(t)}<span aria-hidden="true">×</span></button>`).join("") + (c.length > 1 ? `<button type="button" class="chip-clear" data-clear="all">Quitar todos</button>` : "") : "";
   }
   function resetFilters() {
-    state.q = ""; const qi = $("#q"); if (qi) qi.value = "";
+    state.q = ""; const qi = $("#q"); if (qi) qi.value = ""; if (window.EVX_qReset) window.EVX_qReset();
     if (!document.querySelector("[data-ambito]")) state.ambito = "todos";
     Object.assign(state, { uso: "todos", marca: "todas", fase: "todas", extra: new Set() });
     document.querySelectorAll("[data-filter] .fopt").forEach(c => c.setAttribute("aria-pressed", ["todos", "todas"].includes(c.dataset.v)));

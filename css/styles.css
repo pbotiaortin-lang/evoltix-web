@@ -1021,3 +1021,92 @@ dialog#visor[open]{animation:amplia .28s var(--ease-out)}
 @media (max-width:560px){.paso,.sabes{grid-template-columns:1fr}.paso-acc .btn,.submit-row .btn{width:100%}}
 /* Una sola acción principal por pantalla: la barra fija de móvil va en contorno */
 .mbar .btn-primary{background:var(--bg);color:var(--head);border-color:var(--head)}
+
+/* ==========================================================================
+   Catálogo «Tarifa» (fase 3.4): cabecera con filete, buscador con sugerencias,
+   filas de tarifa (foto, marca, modelo, potencia, precio y una sola acción)
+   y filtros que en el móvil se abren dentro de la página sin tapar los resultados.
+   ========================================================================== */
+.cat-hero{padding-top:clamp(20px,3.5vw,48px)}
+.cat-hero .phc{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:0;background:none;border-radius:0}
+.cat-hero .phc>*{grid-column:1/-1}
+.cat-hero h1{font-size:var(--t1)}
+.cat-hero .filete{max-width:520px}
+/* Etiquetas de los filtros sin mayúsculas */
+.flabel{font-size:var(--t5);font-weight:500;letter-spacing:0;text-transform:none;color:var(--head);border-bottom:2px solid var(--rule);padding-bottom:6px;margin-bottom:8px}
+/* Buscador */
+.cat-search input{padding-right:52px}
+.cat-search input::-webkit-search-cancel-button{display:none}
+.q-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:var(--r)}
+.q-clear svg{position:static}
+@media (hover:hover) and (pointer:fine){.q-clear:hover{color:var(--head);background:var(--surface)}}
+.sug{position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;margin:0;padding:4px 0;list-style:none;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--r);box-shadow:var(--shadow-float)}
+.sug li{display:flex;justify-content:space-between;gap:16px;padding:10px 16px;cursor:pointer;font-size:var(--t5);color:var(--ink)}
+.sug li b{font-weight:500;color:var(--head)}
+.sug li[aria-selected="true"]{background:var(--surface)}
+@media (hover:hover) and (pointer:fine){.sug li:hover{background:var(--surface)}}
+.sug-p{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Separadores de grupo: texto normal, sin etiqueta en mayúsculas */
+.grid-sep{border-top:2px solid var(--rule);padding-top:16px}
+.sep-t{font-weight:500;font-size:var(--t4);color:var(--head)}
+/* Resultados como filas de tarifa */
+.grid.grid{display:block;container-type:inline-size}
+.tf{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);transition:background-color .2s ease}
+@media (hover:hover) and (pointer:fine){.tf:hover{background:var(--surface)}}
+.tf-ph{width:96px;height:96px;padding:6px;display:grid;place-items:center;background:var(--plate,#fff);border:1px solid var(--line);border-radius:var(--r);cursor:pointer}
+.tf-ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.tf-ph .ph{width:100%;height:100%;display:grid;place-items:center;color:var(--muted)}
+.tf-ph .ph svg{width:56px;height:56px}
+.tf-ph .ph-logo{display:none}
+.tf-tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17rem) minmax(12.5rem,auto) 9.5rem;grid-template-areas:"marca pot precio btn" "mod pot iva cmp";column-gap:24px;row-gap:2px;align-items:baseline}
+.tf-marca{grid-area:marca;font-size:.875rem;color:var(--muted)}
+.tf-mod{grid-area:mod;font-size:1.125rem;font-weight:500;line-height:1.25;letter-spacing:0;color:var(--head)}
+.tf-pot{grid-area:pot;align-self:center;font-size:var(--t5);color:var(--ink)}
+.tf-pot span{white-space:nowrap}
+.tf-precio{grid-area:precio;text-align:right;color:var(--head);white-space:nowrap}
+.tf-precio b{font-size:var(--t3);font-weight:500;font-variant-numeric:tabular-nums}
+.tf-desde,.tf-incl{font-size:var(--t6);color:var(--muted)}
+.tf-iva{grid-area:iva;text-align:right;font-size:var(--t6);color:var(--muted)}
+.tf-iva span{white-space:nowrap}
+.tf-btn{grid-area:btn;align-self:end;display:inline-flex;align-items:center;justify-content:center;width:9.5rem;min-height:44px;padding:8px 12px;border:1px solid var(--head);border-radius:var(--r);background:none;color:var(--head);font:500 var(--t5)/1.2 var(--body);cursor:pointer;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+@media (hover:hover) and (pointer:fine){.tf-btn:hover{background:var(--head);color:var(--bg)}}
+.tf-cmp{grid-area:cmp;justify-self:center;display:inline-flex;align-items:center;gap:8px;min-height:32px;font-size:var(--t6);color:var(--muted);cursor:pointer}
+.tf-cmp input{width:16px;height:16px;accent-color:var(--head)}
+.tf.acc .tf-tx{grid-template-areas:"marca pot precio btn" "mod pot iva btn"}
+.tf.acc .tf-btn{align-self:center}
+@container (max-width:860px){
+  .tf-tx{grid-template-columns:minmax(0,1fr) minmax(12.5rem,auto) 9.5rem;grid-template-areas:"marca precio btn" "mod precio btn" "pot iva cmp"}
+  .tf.acc .tf-tx{grid-template-areas:"marca precio btn" "mod precio btn" "pot iva btn"}
+  .tf-precio{align-self:end}.tf-btn{align-self:center}
+}
+@container (max-width:560px){
+  .tf{grid-template-columns:72px minmax(0,1fr);align-items:start;column-gap:14px;padding:16px 0}
+  .tf-ph{width:72px;height:72px;padding:4px}
+  .tf-tx{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"marca marca" "mod mod" "pot pot" "precio precio" "iva iva" "btn cmp";row-gap:2px}
+  .tf.acc .tf-tx{grid-template-areas:"marca marca" "mod mod" "pot pot" "precio precio" "iva iva" "btn btn"}
+  .tf-precio,.tf-iva{text-align:left}
+  .tf-precio{margin-top:8px}
+  .tf-pot span{white-space:normal}
+  .tf-btn{margin-top:10px;justify-self:start}
+  .tf-cmp{margin-top:10px;justify-self:end;align-self:center;min-height:44px}
+}
+.empty{border:0;border-top:2px solid var(--rule);border-radius:0;padding:24px 0}
+.empty-alt{margin:0;padding-left:20px;display:grid;gap:6px}
+.empty-alt .tlink{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:500;color:var(--link);text-decoration:underline;text-underline-offset:.2em;min-height:32px}
+.cat-note{border-radius:0;background:none;border-top:1px solid var(--line);padding:20px 0}
+/* Filtros en móvil y tablet: panel dentro de la página, debajo de «Filtros», sin tapar los resultados */
+@media (max-width:960px){
+  .cat-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  .cat-layout>div{display:contents}
+  .cat-search{order:1}.uso-chips{order:2}.chips-on{order:3}.cat-top{order:4}.filters{order:5}.cat-layout h2,.grid{order:6}
+  .filters{position:static;inset:auto;z-index:auto;display:none;opacity:1;visibility:visible;transform:none;transition:none;width:auto;max-height:none;overflow:visible;
+    padding:16px 0 20px;margin-bottom:16px;border:0;border-top:2px solid var(--rule);border-bottom:1px solid var(--line);background:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px}
+  .filters.open{display:grid;box-shadow:none;transition:none}
+  .f-head{display:none}
+  .f-apply{position:static;grid-column:1/-1;width:100%;box-shadow:none}
+  .filters [data-filter="uso"]{display:none}
+}
+/* Comparador en el móvil: nombres de fila sin mayúsculas */
+@media (max-width:640px){.cmp-t tbody th{letter-spacing:0;text-transform:none;font-size:var(--t5);color:var(--head)}}
+.tf.acc .tf-pot span{white-space:normal}
+.tf-marca{align-self:end}.tf-mod{align-self:start}
