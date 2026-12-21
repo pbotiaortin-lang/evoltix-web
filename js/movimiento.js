@@ -22,7 +22,7 @@
     if (im.complete && im.naturalWidth) ok(); else { im.addEventListener("load", ok, { once: true }); im.addEventListener("error", ok, { once: true }); }
   });
   if (!RM.matches && "IntersectionObserver" in window) {
-    const fotos = $$(".mosaico .mos-f, .galeria li, .pro-fig");
+    const fotos = $$(".mosaico .mos-f, .galeria li, .pro-fig, .donde-f, .foto-g");
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target, sib = fotos.filter(f => f.parentElement === el.parentElement);
@@ -37,7 +37,7 @@
     let act = null, sp = null, rc = null;
     const sal = () => { if (act) act.classList.remove("brilla"); act = null; };
     document.addEventListener("pointermove", e => {
-      const el = e.target.closest && e.target.closest(".gc-in, .band:not(.cmp-bar):not(.footer)");
+      const el = e.target.closest && e.target.closest(".gc-in, .donde-a, .band:not(.cmp-bar):not(.footer)");
       if (el !== act) {
         sal();
         if (!el) return;
