@@ -111,6 +111,26 @@
     const clear = $("#sel-clear");
     if (clear) clear.onclick = () => { selected = null; $("#sel-box").classList.remove("on"); };
 
+    // Formulario en dos pasos (portada): 1 · tu instalación, 2 · tus datos. Sin JavaScript se ve entero.
+    const p1 = $("#paso-1"), p2 = $("#paso-2"), rotulo = $("#form-paso");
+    if (p1 && p2) {
+      form.classList.add("en-pasos");
+      const ir = n => {
+        p1.hidden = n !== 1; p2.hidden = n !== 2;
+        if (rotulo) rotulo.textContent = n === 1 ? "Paso 1 de 2 · Tu instalación" : "Paso 2 de 2 · Tus datos";
+      };
+      window.EVX_irPaso = ir; ir(1);
+      $("#seguir").addEventListener("click", () => {
+        let first = null;
+        ["ubicacion", "municipio"].forEach(id => { const el = $("#" + id); if (!el) return; const m = check(el); setErr(el, m); if (m && !first) first = el; });
+        if (first) { first.focus(); return; }
+        ir(2); $("#nombre").focus({ preventScroll: true });
+        const top = (rotulo || form).getBoundingClientRect().top;
+        if (top < 0 || top > innerHeight * .6) (rotulo || form).scrollIntoView({ block: "start" });
+      });
+      $("#volver").addEventListener("click", () => { ir(1); $("#seguir").focus(); });
+    }
+
     form.addEventListener("submit", async e => {
       e.preventDefault();
       const msg = $("#form-msg"); msg.className = "form-msg"; msg.innerHTML = "";
@@ -199,7 +219,12 @@
       const m = check(el);
       setErr(el, m); if (m && !first) first = el;
     });
-    if (first) { first.focus(); return false; }
+    if (first) {
+      // Si el campo con error está en el otro paso, se vuelve a ese paso antes de llevar el foco
+      const paso = first.closest(".paso");
+      if (paso && paso.hidden && window.EVX_irPaso) window.EVX_irPaso(paso.id === "paso-1" ? 1 : 2);
+      first.focus(); return false;
+    }
     return true;
   }
   // Al corregir un campo con error se revisa de nuevo; teléfono y correo se revisan juntos
