@@ -1,62 +1,172 @@
-# EVOLTIX by TECIMEL · Sistema de diseño (dirección B «Cercano y claro»)
+# EVOLTIX by TECIMEL · Sistema de diseño «Tarifa»
 
-Web de una instaladora eléctrica de la Región de Murcia que vende, instala y mantiene cargadores de coche eléctrico. Tiene que ser cercana para quien no sabe de cargadores, con poco texto, producto a la vista y precio claro. Marino y verde salen del logo. Todos los valores viven en `css/styles.css` (`:root`); las páginas usan siempre los nombres, nunca colores ni tamaños sueltos.
+Dirección elegida por Pablo el 21/12/2026 (sustituye a «Cercano y claro»). La web es la **hoja de tarifa de un instalador**: papel blanco, tinta marino, filetes que ordenan y columnas que se alinean. Los precios se leen como en una tarifa impresa, en cifras tabulares. Las fotos son obras reales, nunca de banco. El verde del logo se usa poco y solo para marcar lo que avanza o está activo.
+
+Todos los valores viven en `css/styles.css` (`:root`). Las páginas usan siempre los nombres de los tokens, nunca colores ni tamaños sueltos. Referencia visual: prototipo `rediseno/direcciones/d2-tarifa.html` (composición A del héroe).
+
+## Principios
+
+1. **Una tarifa, no un folleto.** El producto y el precio mandan. Cada fila de la tarifa muestra foto, marca, modelo, potencia, precio y una sola acción.
+2. **Filetes en vez de cajas.** Las zonas se separan con líneas: un filete marino de 2 px bajo cada titular de sección y líneas finas entre filas. Sin tarjetas flotantes, sombras, degradados, cristal ni brillos.
+3. **Una acción principal por pantalla.** El botón relleno es solo uno por pantalla («Ver cargadores y precios» en el héroe y «Enviar solicitud» en el formulario). El resto de botones van en contorno o como enlace.
+4. **Obras reales con su etiqueta.** Cada foto propia lleva una etiqueta «modelo · municipio» con datos confirmados por Pablo. Si no está confirmado el municipio, solo el modelo.
+5. **Alineado a la izquierda.** Nada centrado salvo casos puntuales; columnas que se alinean de una sección a otra.
 
 ## Color
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
-| `--bg` | #FFFFFF | #0A1630 | Fondo de página |
-| `--surface` / `--surface-2` | #F3F6F9 / #E9EEF4 | #0F1F3E / #14264A | Secciones tintadas, tarjetas de uso |
-| `--card` | #FFFFFF | #0F1F3E | Tarjetas, formulario, desplegables |
-| `--mint` / `--mint-2` | #E4F5F1 / #CBEDE5 | #0E2F37 / #1A4A52 | Tarjeta del héroe, círculos de icono, cifras de ayudas |
-| `--ink` | #0C1F45 | #E8EEF8 | Texto |
-| `--muted` / `--soft` | #4D5A72 / #5A6780 | #B5C0D5 / #9BA8C0 | Texto secundario / etiquetas |
-| `--line` / `--line-strong` | #E2E8EF / #C7D1DD | #22345A / #34497A | Bordes |
-| `--head` | #0B2152 | #E3ECFF | Titulares |
-| `--accent` | #0F2F6A (marino del logo) | #2FD3BB | Botón principal (texto `--on-accent`) |
-| `--teal` | #07AF98 (verde del logo) | #2FD3BB | Señal: líneas de esquema, cargador «tuyo», LED |
-| `--link` | #00705F | #5FE0CB | Enlaces, etiquetas, iconos |
-| `--band` | #0F2F6A | #102A5C | Tarjeta marino de cierre, cifras, pie |
-| `--band-cta` | #07AF98 | #2FD3BB | Botón principal dentro de marino (texto `--band-cta-fg`) |
-| `--ok` / `--err` | #00705F / #B42318 | #5FE0CB / #FF8A80 | Formulario |
+| `--bg` | #FFFFFF | #0E1626 | Papel |
+| `--card` | #FFFFFF | #131D31 | Ficha, desplegables, visor |
+| `--surface` | #F1F4F8 | #172338 | Fila al pasar el ratón, zonas muy puntuales |
+| `--surface-2` | #E6EBF2 | #1C2A42 | Fondo de foto mientras carga |
+| `--head` | #0F2F6A (marino del logo) | #E8EEF7 | Titulares, precios, etiquetas, botones en contorno |
+| `--ink` | #1C2638 | #D5DDEA | Texto corrido |
+| `--muted` | #4D5B73 | #A3B1C7 | Texto secundario, «sin IVA · instalación aparte» |
+| `--line` | #D5DCE6 | #26334B | Líneas entre filas |
+| `--line-strong` | #AEBACB | #3A4A66 | Bordes de campos y botones secundarios |
+| `--rule` | #0F2F6A | #8FA6CC | Filete de 2 px bajo cabecera y titulares de sección |
+| `--accent` / `--accent-h` | #0F2F6A / #1A4290 | #07AF98 / #2FD3B9 | Botón principal (texto `--on-accent`: #FFFFFF / #04131B) |
+| `--green` | #07AF98 (verde del logo) | #07AF98 | Señal: filete del héroe, línea del esquema que avanza |
+| `--link` | #0F2F6A | #E8EEF7 | Enlaces, subrayados |
+| `--band` | #0F2F6A | #0A1120 | Pie |
+| `--ok` / `--err` | #00705F / #B42318 | #5FE0CB / #FDA29B | Formulario |
+| `--focus` | #0F2F6A | #2FD3B9 | Anillo de foco de 2 px |
 
-Contraste: todo el texto pasa WCAG AA en claro y oscuro (se comprueba con Playwright en 360, 390, 768, 1024 y 1440 px).
-Fotos de producto y logos de marca: siempre sobre placa clara (`--plate` #FFFFFF en claro, #EEF2F6 en oscuro, con `mix-blend-mode: multiply` en las fotos; barra de marcas #F3F6F9).
+- Contraste: todo el texto pasa WCAG AA en claro y oscuro. `--muted` sobre blanco da 6,9:1.
+- Fotos de producto sobre blanco puro también en oscuro (placa `--plate` #FFFFFF con borde `--line`).
+- El logo en oscuro va sobre una placa blanca.
 
 ## Tipografía
 
-- **Bricolage Grotesque** (700 titulares y cifras, 600 subtítulos) y **Figtree** (400 texto, 600 botones y etiquetas). Licencia OFL, archivos propios en `fonts/` (WOFF, solo latín), sin servicios externos.
-- Escala de 6 tamaños: `--t1` clamp(2.5–4.5rem) h1 · `--t2` clamp(1.75–3rem) h2 y cifras · `--t3` 1.375rem h3 · `--t4` 1.0625rem texto · `--t5` .9375rem secundario · `--t6` .8125rem etiquetas.
-- Titulares con `text-wrap: balance` y tracking negativo (−0,035em en h1).
+- **IBM Plex Sans**, la única familia. Es variable, solo con el subconjunto latino, con pesos 400, 500 y 600. El archivo es propio, `fonts/ibm-plex-sans-latin.woff2`, con licencia OFL en `fonts/OFL-IBMPlexSans.txt`, sin servicios externos.
+- **Pesos:**
+  - 400: texto.
+  - 500: titulares, precios, modelos, botones y etiquetas.
+  - 600: solo los títulos del pie y el título de tablas.
+  - Nunca 700.
+- **Escala**, de 6 tamaños:
 
-## Texto
+  | Token | Tamaño | Uso |
+  |---|---|---|
+  | `--t1` | clamp(2.25rem, 1.4rem + 2.4vw, 3.5rem) | h1, interlínea 1.05, tracking −0,025em |
+  | `--t2` | clamp(1.875rem, 1.3rem + 1.8vw, 3rem) | h2, tracking −0,02em |
+  | `--t3` | 1.375rem | Precio en fila, h3 |
+  | `--t4` | 1rem | Texto, interlínea 1.55. Entradilla `.lead`: 1.125rem en `--muted`, máximo 48ch |
+  | `--t5` | .9375rem | Secundario |
+  | `--t6` | .8125rem | «desde», «IVA incl.», «sin IVA · instalación aparte», etiquetas de obra |
 
-- Por sección: un titular de 8 palabras como máximo, una frase de apoyo de 20 como máximo y 60 palabras visibles en total (fuera de las páginas legales). El detalle va a las preguntas frecuentes.
+- **Cifras:**
+  - `font-variant-numeric: tabular-nums` en toda la página.
+  - Precios siempre con punto de miles y coma decimal, con espacio fino irrompible antes del €: 1.981,35 €.
+  - Los céntimos solo aparecen si no son cero, salvo en la ficha mientras cuenta.
+- **Titulares:** `text-wrap: balance`. Sin etiquetas en mayúsculas pequeñas encima de los titulares.
 
 ## Espacio y forma
 
-- Contenedor `--wrap` 1240px, margen `--gut` 24px (16px en móvil), cabecera `--head-h` 76px.
-- Secciones: `clamp(64px, 8vw, 112px)`; separaciones en múltiplos de 4.
-- Radios: botones y chips en píldora (`--pill`), campos 12px, tarjetas 20–24px, héroe y tarjeta marino 32px. Una sombra, `--shadow`, solo para lo flotante.
+- Contenedor `--wrap` 1320px; margen `--gut` clamp(16px, 4vw, 48px); cabecera 68px con filete inferior de 2 px.
+- Secciones `--sec` clamp(56px, 7vw, 104px). Separaciones en múltiplos de 4.
+- **Radios:** 2 px en todo (`--r`), sin píldoras.
+- **Sombras:** ninguna, salvo los desplegables del menú y las sugerencias del buscador, que flotan sobre el contenido.
+- Objetivos táctiles de 44 px como mínimo y campos de 48 px.
 
 ## Componentes
 
-- **Héroe:** tarjeta menta con titular, frase, «Ver cargadores» + «Pedir presupuesto», tres garantías en chips y tres cargadores recortados en discos blancos con el precio «desde».
-- **Páginas interiores:** la misma tarjeta menta (`.phc`), con un disco de producto, una lista con iconos o cifras a la derecha. Legales: versión `.phc.slim`.
-- **Barra de marcas:** 6 marcas. Simon y Schneider Electric salen cuando su marca tiene modelos en `js/catalogo-data.js` y `EVX_CONFIG.logos` las marca como subidas.
-- **Catálogo genérico:** cada modelo solo distingue red, potencia y tomas, con precio «desde»; cable o base, largo y color se concretan en el presupuesto.
-- **Tarjetas de uso** (`.use`), **tarjetas con icono** (`.tiles`), **pasos** (`.steps`), **cifras** (`.nums`, `.fig`), **lista de comprobación** (`.chk`), **esquema de línea** del garaje comunitario (`.s-*`).
-- **Catálogo:** filtros Uso, Marca, Red y Prestaciones con contadores; tarjeta con precio con IVA grande y sin IVA al lado («instalación aparte»); ficha con versiones; comparador.
-- **Formulario:** teléfono o correo (basta uno), casilla de privacidad sin marcar y primera capa de protección de datos.
+- **Cabecera:**
+  - logo, menú (Cargadores, Garaje comunitario, Empresas, Instalaciones ▾ y Más ▾), teléfono y «Pedir presupuesto» en contorno;
+  - por debajo de 1080 px, botón de menú.
+- **Héroe (portada), composición A:**
+  - **Izquierda:** filete verde que se dibuja al cargar, h1, entradilla, botón principal y «desde 568,70 € IVA incluido». La cifra se calcula del catálogo.
+  - **Debajo:** tabla «¿Dónde va el cargador?» con Casa, Garaje comunitario y Empresa.
+  - **Derecha, mosaico de obras:** una foto grande (3fr) y dos verticales (2fr). Una de las verticales alterna entre dos fotos cada 5,6 s con un fundido de 1,4 s. La etiqueta sale en 0,25 s y la nueva entra cuando la foto ya ha cambiado, así que nunca coinciden dos.
+  - **En móvil:** texto, foto grande y dos pequeñas debajo.
+- **Barra de marcas** (solo en la portada):
+  - siluetas de las 6 marcas en `--head`, en un bucle de 80 s, con los bordes en fundido;
+  - se para con el ratón;
+  - con movimiento reducido, quieta y sin duplicado.
+- **Tarifa (catálogo):**
+  - **Filas:**
+    - foto de 96 px sobre blanco;
+    - marca y modelo;
+    - potencia, red y tomas, que nunca pasan de 2 líneas;
+    - precio «desde X € IVA incl.» en una línea, con «Y € sin IVA · instalación aparte» debajo;
+    - botón en contorno «Ver opciones», todos de 152 px.
+  - Base y cable se agrupan solo en la presentación.
+  - **Buscador:**
+    - encuentra por potencia, red, tomas, salida, prestaciones y marca, con tolerancia a erratas y tildes;
+    - sugerencias, número de resultados, botón para borrar y alternativas cuando no hay resultados;
+    - teclado completo;
+    - orden por precio y potencia;
+    - en móvil, los filtros no tapan los resultados.
+- **Ficha:**
+  - al cambiar de opción, el precio cuenta hasta el nuevo valor (420 ms) y la foto cambia con un fundido (300 ms);
+  - el anuncio para lectores de pantalla va en `aria-live`;
+  - el foco no se mueve.
+- **Esquema «del contador a tu plaza»:**
+  - símbolos de esquema unifilar (contador o cuarto de contadores, protecciones, línea, cargador, plaza) unidos por una línea verde que avanza con el scroll, con los pasos numerados debajo;
+  - en vertical por debajo de 720 px;
+  - va en la portada («Cómo trabajamos») y en Garaje comunitario.
+- **Obras:**
+  - con menos de 4 fotos, rejilla de 3 columnas; con 4 o más, carrusel con scroll-snap y flechas;
+  - etiqueta de obra con perforación;
+  - al tocar, visor `<dialog>` con flechas y teclado;
+  - no repite las fotos del héroe.
+- **Formulario en dos pasos:**
+  - **Paso 1, «Tu instalación»:** qué necesita (con instalación o solo el equipo), tipo, municipio, cargador y «Si lo sabes (opcional)» con placas, suministro y distancia.
+  - **Paso 2, «Tus datos»:** nombre, teléfono o correo (basta uno), comentarios, casilla sin marcar y la primera capa de protección de datos literal.
+  - Sin JavaScript se ve todo en una sola página.
+- **Pie:**
+  - marino, en 4 columnas: empresa; dónde estamos (NAP, horario, mapa); servicios e instalaciones (Molina de Segura, Murcia); información y redes;
+  - pasa a 2 columnas por debajo de 1080 px y a 1 por debajo de 600 px.
 
 ## Movimiento
 
-- Curvas `--ease-out` cubic-bezier(.23,1,.32,1) y `--ease-io` cubic-bezier(.77,0,.175,1). Solo `transform` y `opacity`, menos de 300 ms.
-- Entrada del héroe una vez; tarjetas que suben 2px y fotos que crecen un 3 % con ratón; botones que se encogen al pulsar; barra de marcas en bucle lineal. Todo se detiene con `prefers-reduced-motion`.
+- **Curvas:** `--ease-out` cubic-bezier(.16, 1, .3, 1) para entradas y `--ease-draw` cubic-bezier(.65, 0, .35, 1) para lo que se dibuja.
+- **Propiedades:** solo `transform` y `opacity` (y `stroke-dashoffset` en el esquema).
+- **Lista cerrada:**
+  - filete del héroe (1,1 s, una vez);
+  - fundido del mosaico;
+  - barra de marcas;
+  - esquema con el scroll;
+  - cuenta del precio y fundido de la foto en la ficha;
+  - visor que se amplía (280 ms);
+  - flecha de la fila que avanza 4 px con el ratón.
+- **Movimiento reducido:** con `prefers-reduced-motion`, todo queda quieto y en su estado final, y el mosaico no rota.
 
 ## Imágenes e iconos
 
-- Fotos de fabricante de los equipos, en JPG de 500 × 500 px: producto recortado, centrado y ocupando el 82 % del lado mayor, sobre blanco puro (#FFFFFF), para que todas las tarjetas tengan el mismo tamaño óptico. Nada de fotos de banco presentadas como instalaciones propias.
-- Logos de marca en color, con altura óptica igualada por marca (clases en `.mq-track img`).
-- Iconos de trazo de 24px y 1,8 de grosor, en un único juego (`<symbol id="i-…">` en cada página), dentro de círculos menta.
+- **Obras:**
+  - solo fotos reales de instalaciones de TECIMEL, optimizadas en `img/obras/`;
+  - nunca se suben los originales;
+  - QR, números de serie, matrículas, caras y datos de clientes, siempre difuminados;
+  - nada de fotos oscuras, movidas o con luz roja fuerte, ni la de la nave;
+  - la de Iberdrola y Wallbox está descartada.
+- **Producto:**
+  - fotos de fabricante en `img/productos/`, sin tocar, sobre blanco;
+  - JPG de 500 × 500 px, con el producto centrado al 82 % del lado mayor.
+- **Iconos:**
+  - de trazo, de 1,6 a 1,8 de grosor, en `currentColor`;
+  - nunca dentro de círculos ni cuadrados de color;
+  - el esquema unifilar es el único dibujo decorativo.
+
+## Texto
+
+- **Extensión por sección:**
+  - titular de 8 palabras como máximo;
+  - frase de apoyo de 20 como máximo;
+  - 60 palabras visibles en total, fuera de las legales.
+- **Nunca:**
+  - «soluciones integrales», «líderes», «de calidad», «innovador», «tu socio de confianza», «experiencia única»;
+  - cifras, plazos, opiniones ni certificaciones que Pablo no haya confirmado.
+- **Cada afirmación nueva sobre la empresa se consulta.** Frases aprobadas:
+  - «Del contador a tu plaza, con un solo instalador.» (21/12/2026);
+  - «más de 25 años de oficio».
+
+## Comprobaciones
+
+- Anchos de 375, 768, 1024 y 1440 px, en claro y oscuro (más 360 y 390 px en la fase 6).
+- Sin desbordes, sin errores de consola, sin imágenes rotas y con todos los controles en IBM Plex Sans.
+- Las 43 tarjetas con su foto y su precio, y las 15 búsquedas de prueba.
+- Scripts:
+  - `rediseno/direcciones/capturas2.js` (prototipo);
+  - `rediseno/tools/fase3.js` (antes y después de cada parte).
