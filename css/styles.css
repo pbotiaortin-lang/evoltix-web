@@ -1625,3 +1625,24 @@ html.js .mainbar.sobre:not(.solida) .logo img{background:none;padding:0}
 @media (max-width:760px){.hueco-fila{grid-template-columns:minmax(0,1fr)}}
 .formula .op,.steps li::before{color:var(--ok)}
 .hueco{color:#5C4400!important}
+/* Mosaico del héroe: cabe entero en la primera pantalla (cabecera + márgenes) y las etiquetas quedan dentro de cada foto con margen */
+@media (min-width:961px){.heroe-b .mosaico{height:clamp(440px,calc(100svh - var(--head-h) - clamp(32px,5vw,72px) - clamp(40px,5vw,80px)),760px)}}
+.mosaico .mos-f figcaption{left:12px;bottom:12px;right:auto;max-width:calc(100% - 24px);white-space:normal}
+@media (max-width:560px){.mosaico .mos-f figcaption{left:8px;bottom:8px;max-width:calc(100% - 16px)}}
+.ejemplos{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ejemplos>li{display:grid;grid-template-rows:auto 1fr;gap:10px}
+.use-nota{margin:0;padding-top:12px;border-top:2px solid var(--head);font-weight:500;color:var(--head)}
+.ver-todo{margin-top:clamp(24px,3vw,40px)}
+@media (max-width:960px){.ejemplos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ver-todo .btn{width:100%}}
+/* Empresas */
+.foto-prod{background:#fff!important;display:grid;place-items:center}
+.foto-prod img{object-fit:contain;padding:10% 12% 18%}
+.foto-prod .etq{border-color:var(--line)}
+.quien li{border-top-width:2px}
+.quien b{font-size:clamp(1.5rem,1.1rem + 1.2vw,2.25rem)}
+.lineas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;counter-reset:ln}
+.lineas li{padding:18px 0 18px 48px;border-top:1px solid var(--line);position:relative;font-size:1.125rem;line-height:1.45;color:var(--ink);counter-increment:ln}
+.lineas li::before{content:counter(ln,decimal-leading-zero);position:absolute;left:0;top:18px;font:var(--w-titular) 1rem/1.6 var(--display);color:var(--ok)}
+.uses-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.lineas{grid-template-columns:minmax(0,1fr)}.uses-6{grid-template-columns:repeat(2,minmax(0,1fr))}}

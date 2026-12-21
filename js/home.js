@@ -95,12 +95,17 @@
   const goMant = () => { if (location.hash !== "#mantenimiento") return; setMant(); const c = $("contacto"); if (c) c.scrollIntoView(); };
   addEventListener("hashchange", goMant);
   addEventListener("load", () => setTimeout(goMant, 150));
+  // Desde la página de Empresas: /#presupuesto-empresa deja marcado «Empresa / nave / comercio» en el formulario
+  const goEmp = () => { if (location.hash !== "#presupuesto-empresa") return; const u = $("ubicacion"); if (u) u.value = "Empresa / nave / comercio"; const c = $("contacto"); if (c) c.scrollIntoView(); };
+  addEventListener("hashchange", goEmp);
+  addEventListener("load", () => setTimeout(goEmp, 150));
 
   /* ---------- Cargadores destacados (garaje comunitario) ---------- */
   const box = $("featured");
   if (box && D) {
     const ids = (box.dataset.ids || "").split(",");
-    box.innerHTML = ids.map(model).filter(Boolean).map(m => `<li><a class="use" href="/catalogo#p-${m.id}">
+    const notas = (box.dataset.notas || "").split("|"); // opcional: qué ejemplo es cada uno (página de precio)
+    box.innerHTML = ids.map((id, i) => [model(id), notas[i]]).filter(x => x[0]).map(([m, nota]) => `<li>${nota ? `<p class="use-nota">${esc(nota)}</p>` : ""}<a class="use" href="/catalogo#p-${m.id}">
         <span class="ph">${m.imagen ? `<img src="${img(m.imagen)}" alt="" loading="lazy" width="500" height="500">` : ""}</span>
         <small>${esc(m.marca)}</small><b>${esc(m.modelo)}</b>
         <span class="row"><span>${m.desde ? `desde ${eurIva(m.desde)}` : "Consultar"}</span><span class="go" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow"/></svg></span></span></a></li>`).join("");
