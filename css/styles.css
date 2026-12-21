@@ -1537,3 +1537,91 @@ html.js .mainbar.sobre:not(.solida) .logo img{background:none;padding:0}
 .heroe-b .heroe{grid-template-areas:"tx mos";grid-template-rows:auto}
 @media (max-width:960px){.heroe-b .heroe{grid-template-areas:"tx" "mos"}}
 @media (min-width:961px){.heroe-b .heroe{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}.heroe-b h1{font-size:clamp(2.75rem,1rem + 2.9vw,3.75rem);max-width:none}}
+
+/* =====================================================================
+   Parte 5: páginas interiores con el estilo de la portada
+   ===================================================================== */
+/* Héroe interior: «Corriente», texto a la izquierda y una foto real grande a la derecha */
+.heroe-int{padding-block:calc(var(--head-h) + clamp(24px,4vw,56px)) clamp(48px,6vw,88px)}
+.heroe-int-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center;position:relative;z-index:1}
+.heroe-int .heroe-tx{display:grid;gap:24px;align-content:center}
+.heroe-int .crumbs,.heroe-int .crumbs a{color:var(--band-muted)}
+.heroe-int .crumbs a:hover{color:#fff}
+.heroe-int h1{max-width:18ch}
+@media (min-width:961px){.heroe-int h1{font-size:clamp(2.5rem,1rem + 2.6vw,3.5rem)}}
+.heroe-int .tlink{color:#fff}
+.foto-g{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--surface-2)}
+.foto-g img{width:100%;height:100%;object-fit:cover}
+.foto-g .etq{position:absolute;left:14px;bottom:14px;margin:0;background:#fff;border-color:#fff;pointer-events:none}
+.foto-g .etq b{color:#0F2F6A}.foto-g .etq span{color:#4D5B73}.foto-g .etq::before{border-color:#0F2F6A}
+.heroe-foto{max-height:min(72svh,680px);width:100%;justify-self:end}
+.heroe-int .foto-g{background:var(--band-2)}
+@media (max-width:960px){
+  .heroe-int-in{grid-template-columns:minmax(0,1fr)}
+  .heroe-foto{aspect-ratio:4/3;max-height:none}
+}
+@media (max-width:560px){.heroe-int .btn-primary{width:100%}.heroe-int h1{font-size:2rem}}
+
+/* Sección con foto grande: foto a un lado y el contenido al otro */
+.con-foto{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:start}
+.con-foto>.foto-g{position:sticky;top:calc(var(--head-h) + 24px);max-height:calc(100svh - var(--head-h) - 48px)}
+.con-foto>.pro-fig{height:auto;max-height:calc(100svh - var(--head-h) - 48px)}
+.con-foto-tx{display:grid;gap:clamp(24px,3vw,40px);align-content:start}
+.con-foto-tx .sec-head{margin:0}
+.con-foto-tx .tiles,.con-foto-tx .tiles.c3{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.con-foto{grid-template-columns:minmax(0,1fr)}.con-foto>.foto-g{position:relative;top:auto;aspect-ratio:4/3;max-height:none}.con-foto>.pro-fig{aspect-ratio:3/4}}
+
+/* Listas sin cajas ni iconos en círculo: filetes, como una tarifa */
+.tiles{gap:28px 32px}
+.tiles li{padding:16px 0 0;background:none;border:0;border-top:2px solid var(--head);border-radius:0}
+.tiles b{font:var(--w-titular) var(--t3)/1.2 var(--display);letter-spacing:-.01em}
+.tiles span{font-size:var(--t4)!important;line-height:1.5}
+.chk{gap:0}
+.chk li{grid-template-columns:22px minmax(0,1fr);padding:14px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;font-weight:400}
+.chk li:first-child{border-top:1px solid var(--line)}
+.chk .ck{width:22px;height:22px;background:none;border-radius:0;color:var(--green)}
+/* Pasos numerados (sin iconos): número grande, título y una línea */
+.steps,.steps.s6{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;counter-reset:paso}
+.steps::before{display:none}
+.steps li{justify-items:start;text-align:left;gap:6px;padding-top:16px;border-top:2px solid var(--head);counter-increment:paso}
+.steps li::before{content:counter(paso,decimal-leading-zero);font:var(--w-titular) clamp(2rem,1.4rem + 1.6vw,3rem)/1 var(--display);color:var(--green);margin-bottom:8px}
+.steps b{font-weight:var(--w-titular)}
+.steps span{max-width:none!important;font-size:var(--t4)!important}
+@media (max-width:760px){.steps,.steps.s6{grid-template-columns:minmax(0,1fr)}.tiles,.tiles.c3,.con-foto-tx .tiles{grid-template-columns:minmax(0,1fr)}}
+
+/* Fórmula del precio y cifras de las ayudas, justo debajo del héroe */
+.formula-s{padding-block:clamp(48px,6vw,80px)}
+.formula{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+.formula li{display:grid;gap:6px;align-content:start;padding-top:16px;border-top:2px solid var(--head)}
+.formula .op{font:var(--w-titular) clamp(2rem,1.4rem + 1.6vw,3rem)/1 var(--display);color:var(--green);margin-bottom:8px}
+.formula b{font:var(--w-titular) var(--t3)/1.2 var(--display);color:var(--head)}
+.formula span:not(.op){color:var(--muted)}
+.figs-g{gap:24px 32px}
+.figs-g .fig{padding:16px 0 0;background:none;border-top:2px solid var(--head);border-radius:0}
+.figs-g .fig b{margin:0;font-weight:500;color:var(--head)}
+.figs-g .fig .num{font-size:clamp(3rem,2rem + 3vw,5rem);color:var(--head)}
+@media (max-width:760px){.formula,.figs-g{grid-template-columns:minmax(0,1fr)}}
+
+/* Cierre: titular, una línea, la acción principal y el teléfono como enlace */
+.cierre{border-top:1px solid var(--line)}
+.cierre-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 64px;align-items:end}
+.cierre-in .sh{display:grid;gap:12px;max-width:640px}
+.cierre-in h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.25rem)}
+.cierre-acc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+@media (max-width:760px){.cierre-in{grid-template-columns:minmax(0,1fr)}.cierre-acc .btn{width:100%}}
+.foto-g[style*="--lqip"]::before{inset:0;filter:blur(10px)}
+.steps li{display:flex;flex-direction:column;align-items:flex-start;grid-template-columns:none}
+.steps li>*{max-width:none}
+.heroe-int .heroe-tx,.heroe-int .heroe-foto{grid-area:auto}
+.figs{gap:24px 32px}
+.fig{padding:16px 0 0;background:none;border-top:2px solid var(--head);border-radius:0}
+.fig .num{color:var(--head)}
+.tiles li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;grid-template-columns:none}
+/* Huecos de los borradores (solo Empresas mientras Pablo no dé el contenido): bien visibles para no confundirlos con texto real */
+.hueco{display:inline;background:#FFF3BF;color:#5C4400;outline:1px dashed #B08800;font:500 .9375rem/1.4 var(--body);letter-spacing:0;padding:1px 6px}
+.hueco-foto{display:grid;place-items:center;padding:24px;text-align:center;background:repeating-linear-gradient(135deg,#F6F1DC 0 12px,#EFE7C6 12px 24px);outline:1px dashed #B08800}
+.heroe-int .hueco-foto{background:repeating-linear-gradient(135deg,#1A3B7A 0 12px,#163470 12px 24px)}
+.hueco-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.hueco-fila{grid-template-columns:minmax(0,1fr)}}
+.formula .op,.steps li::before{color:var(--ok)}
+.hueco{color:#5C4400!important}
