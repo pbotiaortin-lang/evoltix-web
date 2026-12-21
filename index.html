@@ -90,15 +90,19 @@
 
 <main id="main" tabindex="-1">
 
-<!-- ========== HÉROE (composición A): texto y entradas a la izquierda, mosaico de obras reales a la derecha ========== -->
-<section class="heroe wrap" aria-labelledby="h1">
-  <div class="heroe-tx">
-    <span class="filete" aria-hidden="true"></span>
-    <h1 id="h1">Carga tu coche en casa. Nosotros lo instalamos.</h1>
-    <p class="lead">Circutor, Wallbox, Orbis, V2C, Simon y Schneider Electric con precio. Instalados y legalizados en la Región de Murcia por TECIMEL, con más de 25 años de oficio.</p>
-    <p class="heroe-cta"><a class="btn btn-primary btn-lg" href="/catalogo">Ver cargadores y precios</a><span class="heroe-desde"><b data-price="min">desde 568,70&nbsp;€</b> IVA incluido</span></p>
+<!-- ========== HÉROE A SANGRE: marino, línea de energía detrás, mosaico de obras reales (opción B: ?heroe=video) ========== -->
+<section class="band heroe-b" aria-labelledby="h1">
+  <div class="energia" aria-hidden="true">
+    <svg class="e-base" viewBox="0 0 1440 800" preserveAspectRatio="none"><path d="M-40 52 C 200 30 420 70 540 150 S 640 400 612 560 S 660 770 920 786 S 1300 760 1500 784"/><path class="e-2" d="M-40 820 C 200 800 380 830 560 812"/></svg>
+    <div class="e-ventana"><svg class="e-luz" viewBox="0 0 1440 800" preserveAspectRatio="none"><path class="e-halo" d="M-40 52 C 200 30 420 70 540 150 S 640 400 612 560 S 660 770 920 786 S 1300 760 1500 784"/><path d="M-40 52 C 200 30 420 70 540 150 S 640 400 612 560 S 660 770 920 786 S 1300 760 1500 784"/></svg></div>
   </div>
-  <div class="mosaico">
+  <div class="wrap heroe">
+    <div class="heroe-tx">
+      <h1 id="h1">Carga tu coche en casa. Nosotros lo instalamos.</h1>
+      <p class="lead">Circutor, Wallbox, Orbis, V2C, Simon y Schneider Electric, instalados y legalizados en la Región de Murcia.</p>
+      <p class="heroe-cta"><a class="btn btn-primary btn-lg" href="/catalogo">Ver cargadores y precios</a><span class="heroe-desde"><b data-price="min">desde 568,70&nbsp;€</b> IVA incluido</span></p>
+    </div>
+    <div class="mosaico">
     <figure class="mos-f mos-main"><img src="img/obras/murcia-san-gines-coche-cargando.jpg" alt="Coche eléctrico cargando con un cargador Circutor en un armario de pared, en una vivienda de San Ginés, Murcia" width="900" height="1200" fetchpriority="high"><figcaption>Circutor · San Ginés, Murcia</figcaption></figure>
     <figure class="mos-f mos-a"><img src="img/obras/molina-v2c-garaje-comunitario.jpg" alt="Cargador V2C en la plaza de un garaje comunitario de Molina de Segura" width="900" height="1200"><figcaption>V2C · Molina de Segura</figcaption></figure>
     <div class="mos-rota mos-b" data-rota>
@@ -106,7 +110,7 @@
       <figure class="mos-f"><img src="img/obras/murcia-centro-circutor-ehome.jpg" alt="Cargador Circutor eHome instalado en Murcia" width="900" height="1200" loading="lazy"><figcaption>Circutor eHome · Murcia</figcaption></figure>
     </div>
   </div>
-  <table class="entrada">
+    <table class="entrada">
     <caption>¿Dónde va el cargador?</caption>
     <tbody>
       <tr><th scope="row"><a href="/catalogo">Casa o chalet</a></th><td>Lo elegimos con tu coche y tu cuadro, lo instalamos y lo legalizamos.</td><td aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg></td></tr>
@@ -114,39 +118,43 @@
       <tr id="empresas"><th scope="row"><a href="#contacto" data-para="Empresa / nave / comercio">Empresa</a></th><td>Proyecto y legalización de varios puntos, torres de 2 tomas, gestión de la carga y mantenimiento.</td><td aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg></td></tr>
     </tbody>
   </table>
+  </div>
 </section>
 
-<!-- ========== MARCAS: siluetas en un color, bucle lento que se para con el ratón (quieto con movimiento reducido) ========== -->
-<section class="marcas-b wrap" aria-label="Marcas que instalamos">
+<!-- ========== MARCAS: franja propia, logos grandes en bucle lento ========== -->
+<section class="marcas-b" aria-label="Marcas que instalamos">
   <div class="marcas-v">
     <ul><li><span class="marca-s" role="img" aria-label="Circutor" style="--m:url(/img/marcas/siluetas/circutor.png);--h:26px;--r:4.217"></span></li><li><span class="marca-s" role="img" aria-label="Wallbox" style="--m:url(/img/marcas/siluetas/wallbox.png);--h:24px;--r:4.288"></span></li><li><span class="marca-s" role="img" aria-label="Orbis" style="--m:url(/img/marcas/siluetas/orbis.png);--h:16px;--r:6.086"></span></li><li><span class="marca-s" role="img" aria-label="V2C" style="--m:url(/img/marcas/siluetas/v2c.png);--h:30px;--r:2.312"></span></li><li><span class="marca-s" role="img" aria-label="Simon" style="--m:url(/img/marcas/siluetas/simon.png);--h:24px;--r:3.042"></span></li><li><span class="marca-s" role="img" aria-label="Schneider Electric" style="--m:url(/img/marcas/siluetas/schneider.png);--h:34px;--r:3.383"></span></li></ul>
     <ul aria-hidden="true"><li><span class="marca-s" style="--m:url(/img/marcas/siluetas/circutor.png);--h:26px;--r:4.217"></span></li><li><span class="marca-s" style="--m:url(/img/marcas/siluetas/wallbox.png);--h:24px;--r:4.288"></span></li><li><span class="marca-s" style="--m:url(/img/marcas/siluetas/orbis.png);--h:16px;--r:6.086"></span></li><li><span class="marca-s" style="--m:url(/img/marcas/siluetas/v2c.png);--h:30px;--r:2.312"></span></li><li><span class="marca-s" style="--m:url(/img/marcas/siluetas/simon.png);--h:24px;--r:3.042"></span></li><li><span class="marca-s" style="--m:url(/img/marcas/siluetas/schneider.png);--h:34px;--r:3.383"></span></li></ul>
   </div>
 </section>
 
-<!-- ========== CARGADORES CON PRECIO: 4 filas de la tarifa, generadas desde js/catalogo-data.js ========== -->
-<section class="tramo wrap" id="cargadores" aria-labelledby="dest-t">
-  <div class="tramo-cab"><h2 id="dest-t">Cargadores con precio</h2><a class="tlink" href="/catalogo" data-total>Ver todos los cargadores <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-  <div class="destacados" id="destacados" data-ids="CIR-02,V2C-01,WAL-01,ORB-01"><p class="hint"><a href="/catalogo">Ver el catálogo de cargadores con precio</a></p></div>
+<!-- ========== CARGADORES DESTACADOS: tarjetas grandes sobre gris claro ========== -->
+<section class="banda-gris" id="cargadores" aria-labelledby="dest-t">
+  <div class="wrap">
+    <div class="tramo-cab" data-aparece><h2 id="dest-t">Cargadores con precio</h2><a class="tlink" href="/catalogo" data-total>Ver todos los cargadores <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <div class="tarjetas" id="destacados" data-ids="CIR-02,V2C-01,WAL-01,ORB-01"><p class="hint"><a href="/catalogo">Ver el catálogo de cargadores con precio</a></p></div>
+  </div>
 </section>
 
-<!-- ========== INSTALACIONES: obras reales (menos de 4 fotos: rejilla), visor al tocar ========== -->
-<section class="tramo wrap" id="instalaciones" aria-labelledby="obras-t">
-  <div class="tramo-cab"><h2 id="obras-t">Instalaciones nuestras</h2><a class="tlink" href="/cargador-coche-electrico-molina-de-segura">Ver obras en Molina de Segura <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-  <ul class="rejilla" id="trabajos" aria-label="Fotos de instalaciones">
-    <li><button type="button" class="trabajo" data-ampliar><img src="img/obras/murcia-san-gines-armario.jpg" alt="Cargador Circutor dentro de un armario de pared en una vivienda de San Ginés, Murcia, con el tubo y el cable a la vista" width="900" height="1200" loading="lazy"></button><p class="etq"><b>Circutor en armario de pared</b><span>San Ginés, Murcia</span></p></li>
-    <li><button type="button" class="trabajo" data-ampliar><img src="img/obras/molina-circutor-ehome-negro.jpg" alt="Cargador Circutor eHome junto a su cuadro de protecciones en un garaje de Molina de Segura" width="900" height="1200" loading="lazy"></button><p class="etq"><b>Circutor eHome</b><span>Molina de Segura</span></p></li>
-    <li><button type="button" class="trabajo" data-ampliar><img src="img/obras/obra-2.jpg" alt="Cargador Circutor eHome instalado en la pared, con el tubo de la línea a la vista" width="900" height="1200" loading="lazy"></button><p class="etq"><b>Circutor eHome</b></p></li>
+<!-- ========== INSTALACIONES: galería grande a sangre sobre marino ========== -->
+<section class="band banda-obras" id="instalaciones" aria-labelledby="obras-t">
+  <div class="wrap"><div class="tramo-cab" data-aparece><h2 id="obras-t">Instalaciones nuestras</h2><a class="tlink" href="/cargador-coche-electrico-molina-de-segura">Ver obras en Molina de Segura <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+  <ul class="galeria" id="trabajos" aria-label="Fotos de instalaciones">
+    <li data-aparece><button type="button" class="trabajo" data-ampliar><img src="img/obras/murcia-san-gines-armario.jpg" alt="Cargador Circutor dentro de un armario de pared en una vivienda de San Ginés, Murcia, con el tubo y el cable a la vista" width="900" height="1200" loading="lazy"></button><p class="etq"><b>Circutor en armario de pared</b><span>San Ginés, Murcia</span></p></li>
+    <li data-aparece><button type="button" class="trabajo" data-ampliar><img src="img/obras/molina-circutor-ehome-negro.jpg" alt="Cargador Circutor eHome junto a su cuadro de protecciones en un garaje de Molina de Segura" width="900" height="1200" loading="lazy"></button><p class="etq"><b>Circutor eHome</b><span>Molina de Segura</span></p></li>
+    <li data-aparece><button type="button" class="trabajo" data-ampliar><img src="img/obras/obra-2.jpg" alt="Cargador Circutor eHome instalado en la pared, con el tubo de la línea a la vista" width="900" height="1200" loading="lazy"></button><p class="etq"><b>Circutor eHome</b></p></li>
   </ul>
 </section>
 <dialog id="visor" aria-label="Foto ampliada"><figure><img alt=""><figcaption></figcaption></figure>
   <button type="button" class="visor-x" data-cerrar-visor aria-label="Cerrar la foto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <button type="button" class="visor-n" data-visor="-1" aria-label="Foto anterior"><svg width="20" height="20" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button><button type="button" class="visor-n" data-visor="1" aria-label="Foto siguiente"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button></dialog>
 
-<!-- ========== CÓMO TRABAJAMOS: esquema «del contador a tu plaza» que se dibuja con el scroll ========== -->
-<section class="tramo wrap" id="proceso" aria-labelledby="como-t">
-  <div class="tramo-cab"><h2 id="como-t">Cómo trabajamos</h2><p class="tramo-sub">Del contador a tu plaza, con un solo instalador.</p></div>
-  <figure class="esq" data-esquema>
+<!-- ========== CÓMO TRABAJAMOS: la línea de energía une los pasos y se dibuja al bajar ========== -->
+<section class="banda-blanca" id="proceso" aria-labelledby="como-t">
+  <div class="wrap">
+    <div class="tramo-cab" data-aparece><h2 id="como-t">Cómo trabajamos</h2><p class="tramo-sub">Del contador a tu plaza, con un solo instalador.</p></div>
+    <figure class="esq" data-esquema>
     <ol class="esq-l">
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="1"/><rect x="14" y="13" width="20" height="9"/><path d="M18 30h12M18 35h8"/></svg><span>Tu contador</span></li>
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v12M24 32v12M24 16l10 14"/><circle cx="24" cy="32" r="1.6"/><path d="M14 24h6"/></svg><span>Protecciones</span></li>
@@ -163,12 +171,14 @@
     <li><b>Instalación</b><span>Programado, con app</span></li>
     <li><b>Legalización</b><span>Con CIE</span></li>
   </ol>
+  </div>
 </section>
 
 <!-- ========== PREGUNTAS FRECUENTES ========== -->
-<section class="tramo wrap faq" id="preguntas" aria-labelledby="faq-t">
-  <div class="tramo-cab"><h2 id="faq-t">Lo que más nos preguntan</h2></div>
-  <div class="faq-list">
+<section class="banda-gris faq" id="preguntas" aria-labelledby="faq-t">
+  <div class="wrap">
+    <div class="tramo-cab" data-aparece><h2 id="faq-t">Lo que más nos preguntan</h2></div>
+    <div class="faq-list">
     <details><summary>¿Cuánto cuesta?</summary><div class="faq-a"><p>El precio total es el del equipo más el de la instalación. El equipo tiene precio en el <a href="/catalogo">catálogo</a>. La instalación depende sobre todo de la distancia entre el cuadro o el contador y el cargador, de si hay que pasar por zonas comunes, del estado de tu cuadro eléctrico y de si tu red es monofásica o trifásica. Te damos un presupuesto cerrado, gratis y por escrito antes de empezar. <a href="/precio-instalacion-cargador">Ver de qué depende el precio</a>.</p></div></details>
     <details><summary>¿Necesito permiso de la comunidad?</summary><div class="faq-a"><p>No necesitas un acuerdo de la junta si el punto de recarga es para uso privado y va en tu plaza individual: basta con comunicarlo antes a la comunidad (artículo 17.5 de la Ley de Propiedad Horizontal). El coste de la instalación corre a tu cargo. Te indicamos cómo hacerlo.</p></div></details>
     <details><summary>¿Me saltará la luz?</summary><div class="faq-a"><p>Se evita con el control de potencia, también llamado balanceo dinámico: el cargador baja su consumo cuando la casa necesita más energía. La mayoría de los modelos del catálogo lo tienen, aunque no todos, así que te recomendamos uno adecuado para tu potencia contratada.</p></div></details>
@@ -178,10 +188,12 @@
     <details><summary>¿En qué zona trabajáis?</summary><div class="faq-a"><p>Tenemos la base en Molina de Segura, en el Polígono Industrial La Polvorista, y vamos a toda la Región de Murcia. TECIMEL lleva más de 25 años haciendo instalaciones eléctricas en la región.</p></div></details>
     <details><summary>¿Cómo trabajáis, paso a paso?</summary><div class="faq-a"><p>Nos escribes o llamas y te respondemos en menos de 24 horas laborables. Revisamos tu cuadro, la potencia contratada y el recorrido del cable. Te damos un presupuesto cerrado por escrito, con el equipo y la instalación detallados. Montamos el cargador y lo dejamos programado con control de potencia, app y horarios. Al final, registramos el certificado CIE en Industria y te damos los papeles para la deducción.</p></div></details>
   </div>
+  </div>
 </section>
 
-<!-- ========== FORMULARIO EN DOS PASOS (sin JavaScript se ve entero). Mismos campos y nombres que recibe el script de Google ========== -->
-<section class="tramo wrap contacto" id="contacto" aria-labelledby="form-t">
+<!-- ========== FORMULARIO EN DOS PASOS, sobre marino ========== -->
+<section class="band banda-form" id="contacto" aria-labelledby="form-t">
+  <div class="wrap contacto">
   <div class="contacto-tx">
     <h2 id="form-t">Pide tu presupuesto</h2>
     <p>Si has elegido un cargador, ya aparece en el formulario.</p>
@@ -234,6 +246,7 @@
       <div class="submit-row full"><button class="btn btn-primary btn-lg" type="submit">Enviar solicitud</button><button class="btn-txt" type="button" id="volver"><svg width="18" height="18" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg>Volver al paso 1</button></div>
     </div>
   </form>
+  </div>
 </section>
 </main>
 <nav class="mbar" aria-label="Contacto rápido"><a class="btn btn-secondary" data-tel-wrap href="tel:+34671445832"><svg width="16" height="16" aria-hidden="true"><use href="#i-tel"/></svg>Llamar</a><a class="btn btn-primary" href="#contacto">Pedir presupuesto</a></nav>

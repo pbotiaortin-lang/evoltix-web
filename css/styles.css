@@ -1110,3 +1110,231 @@ dialog#visor[open]{animation:amplia .28s var(--ease-out)}
 @media (max-width:640px){.cmp-t tbody th{letter-spacing:0;text-transform:none;font-size:var(--t5);color:var(--head)}}
 .tf.acc .tf-pot span{white-space:normal}
 .tf-marca{align-self:end}.tf-mod{align-self:start}
+
+/* ==========================================================================
+   «Tarifa» con fuerza (fase 3.5): franjas alternas a sangre, línea de energía,
+   tarjetas grandes y apariciones al bajar. Solo transform y opacity; todo quieto
+   con prefers-reduced-motion.
+   ========================================================================== */
+:root{--e-ease:cubic-bezier(.23,1,.32,1)}
+.band .btn-primary{background:var(--green);color:#04131B}
+@media (hover:hover) and (pointer:fine){.band .btn-primary:hover{background:#2FD3B9}}
+.btn:active{transform:scale(.97)}
+.band .tlink,.band a.tlink{color:var(--band-fg)}
+.band h1,.band h2{color:var(--band-fg)}
+.band .tramo-cab{border-bottom-color:var(--band-line)}
+.banda-gris{background:var(--surface)}
+.banda-gris,.banda-blanca,.banda-obras,.banda-form{padding-block:clamp(64px,8vw,120px)}
+.banda-gris .tramo-cab,.banda-blanca .tramo-cab,.banda-obras .tramo-cab{margin-bottom:clamp(24px,3vw,40px)}
+.tramo-cab h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.25rem);line-height:1.05;letter-spacing:-.02em}
+
+/* Héroe a sangre */
+.heroe-b{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(32px,5vw,72px) clamp(40px,5vw,80px)}
+.heroe-b .heroe{position:relative;z-index:1;padding-top:0;grid-template-columns:minmax(0,5fr) minmax(0,7fr);row-gap:36px}
+.heroe-b h1{font-size:clamp(2.5rem,1.4rem + 4vw,4.75rem);line-height:1;letter-spacing:-.03em;font-weight:500;text-wrap:balance}
+.heroe-b .lead{color:var(--band-muted);font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);max-width:40ch}
+.heroe-b .heroe-tx{gap:24px;padding-top:clamp(8px,3vw,48px)}
+.heroe-b .heroe-desde{color:var(--band-muted)}
+.heroe-b .heroe-desde b{color:var(--band-fg);font-size:1.25rem}
+.heroe-b .mosaico{height:clamp(540px,calc(100svh - 120px),800px);gap:10px}
+.heroe-b .mos-f{background:var(--band-2)}
+.heroe-b .entrada caption{color:var(--band-fg);border-bottom-color:var(--band-line)}
+.heroe-b .entrada tr{border-bottom-color:var(--band-line)}
+.heroe-b .entrada th a{color:var(--band-fg)}
+.heroe-b .entrada td{color:var(--band-muted)}
+.heroe-b .entrada td:last-child{color:var(--green)}
+@media (hover:hover) and (pointer:fine){.heroe-b .entrada tr:hover{background:rgb(255 255 255/.06)}}
+.heroe-b .entrada tr:target{background:rgb(255 255 255/.08)}
+@media (max-width:960px){.heroe-b .heroe{grid-template-columns:minmax(0,1fr)}.heroe-b .mosaico{height:auto}}
+@media (max-width:560px){.heroe-b .entrada td:nth-child(2){display:none}.heroe-b .entrada th{width:auto}}
+
+/* Línea de energía: trazo verde fijo y un pulso de luz que lo recorre.
+   El pulso es una ventana que avanza (translateX) con la línea dentro moviéndose al revés: solo transform. */
+.energia{position:absolute;inset:0;z-index:0;pointer-events:none;container-type:size}
+.energia svg{position:absolute;top:0;left:0;width:100cqw;height:100cqh;overflow:visible}
+.energia path{fill:none;stroke:var(--green);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.e-base path{opacity:.38}
+.e-base .e-2{opacity:.18}
+.e-ventana{position:absolute;top:0;left:0;width:260px;height:100%;overflow:hidden;will-change:transform;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%,#000 55%,transparent);mask-image:linear-gradient(90deg,transparent,#000 45%,#000 55%,transparent);
+  animation:e-ventana 7s linear infinite}
+.e-luz{will-change:transform;animation:e-luz 7s linear infinite}
+.e-luz path{stroke:#7FF2DF;stroke-width:3}
+.e-luz .e-halo{stroke:var(--green);stroke-width:12;opacity:.35}
+@keyframes e-ventana{from{transform:translateX(-260px)}to{transform:translateX(100cqw)}}
+@keyframes e-luz{from{transform:translateX(260px)}to{transform:translateX(-100cqw)}}
+@media (prefers-reduced-motion:reduce){.e-ventana{display:none}}
+
+/* Opción B del héroe: el vídeo ocupa la columna derecha hasta el borde */
+.heroe-video{position:relative;min-height:0;overflow:hidden;background:var(--band-2);height:clamp(540px,calc(100svh - 120px),800px)}
+.heroe-video video{width:100%;height:100%;object-fit:cover;display:block}
+.heroe-video figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:#0F2F6A;font-size:var(--t6);font-weight:500;padding:4px 8px;border-radius:var(--r)}
+@media (min-width:961px){.heroe-video{grid-area:mos;margin-right:calc(-1 * var(--gut))}}
+@media (max-width:960px){.heroe-video{height:auto;aspect-ratio:4/5;margin-inline:calc(-1 * var(--gut))}}
+
+/* Marcas: franja propia con logos grandes */
+.marcas-b{margin-top:0;background:var(--bg)}
+.marcas-b .marcas-v{border:0;padding:clamp(36px,4vw,56px) 0}
+.marcas-b .marcas-v ul{gap:clamp(56px,7vw,112px)}
+.marcas-b .marca-s{height:calc(var(--h) * 1.7);width:calc(var(--h) * 1.7 * var(--r))}
+@media (max-width:560px){.marcas-b .marca-s{height:calc(var(--h) * 1.3);width:calc(var(--h) * 1.3 * var(--r))}}
+
+/* Tarjetas grandes de cargador (portada y catálogo) */
+.tarjetas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.gc{position:relative;display:grid;min-width:0}
+.gc-in{display:grid;grid-template-rows:auto 1fr;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  transition:transform .35s var(--e-ease),box-shadow .35s var(--e-ease),border-color .2s ease}
+.gc-placa{display:grid;place-items:center;height:clamp(200px,22vw,280px);padding:20px;background:#F3F5F8;overflow:hidden}
+.gc-placa img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s var(--e-ease)}
+.gc-placa .ph{width:100%;height:100%;display:grid;place-items:center;color:#4D5B73}.gc-placa .ph svg{width:96px;height:96px}.gc-placa .ph-logo{display:none}
+.gc-tx{display:grid;align-content:start;gap:4px;padding:18px 20px 20px}
+.gc-marca{font-size:.875rem;color:var(--muted)}
+.gc-mod{font-size:1.25rem;font-weight:500;line-height:1.2;letter-spacing:-.01em;color:var(--head)}
+.gc-pot{font-size:var(--t5);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-precio{margin-top:12px;color:var(--head);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.gc-precio b{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.gc-desde{font-size:var(--t6);color:var(--muted)}
+.gc-iva{font-size:var(--t6);color:var(--muted);line-height:1.45}
+.gc-btn{margin-top:14px;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--head);border-radius:var(--r);background:none;color:var(--head);font:500 var(--t5)/1.2 var(--body);text-decoration:none;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.gc-btn::after{content:"";position:absolute;inset:0;z-index:1}
+.gc-btn:focus-visible{outline:none}.gc:has(.gc-btn:focus-visible) .gc-in{outline:2px solid var(--focus);outline-offset:3px}
+.gc-btn svg{transition:transform .25s var(--e-ease)}
+@media (hover:hover) and (pointer:fine){
+  .gc:hover .gc-in{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgb(6 22 51/.35);border-color:var(--line-strong)}
+  .gc:hover .gc-placa img{transform:scale(1.06)}
+  .gc:hover .gc-btn{background:var(--head);color:var(--bg)}
+  .gc:hover .gc-btn svg{transform:translateX(3px)}
+}
+.gc:active .gc-in{transform:translateY(-2px) scale(.99)}
+.gc.acc .gc-placa{height:clamp(160px,16vw,200px)}
+@media (max-width:1100px){.tarjetas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .tarjetas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gut));padding:4px var(--gut) 16px;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .tarjetas::-webkit-scrollbar{display:none}
+  .tarjetas .gc{flex:0 0 78%;scroll-snap-align:start}
+  .tarjetas .gc-placa{height:240px}
+}
+
+/* Instalaciones: galería grande a sangre sobre marino */
+.galeria{list-style:none;margin:0;padding:0 clamp(8px,1.2vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.galeria li{position:relative;min-width:0}
+.galeria .trabajo{background:var(--band-2);border-radius:var(--r)}
+.galeria .trabajo img{aspect-ratio:3/4;object-position:50% 45%;transition:transform .8s var(--e-ease)}
+@media (hover:hover) and (pointer:fine){.galeria .trabajo:hover img{transform:scale(1.04)}}
+.galeria .etq{position:absolute;left:14px;bottom:14px;margin:0;background:#fff;border-color:#fff;pointer-events:none}
+.galeria .etq b{color:#0F2F6A}.galeria .etq span{color:#4D5B73}.galeria .etq::before{border-color:#0F2F6A}
+@media (max-width:760px){
+  .galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 8px;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .galeria::-webkit-scrollbar{display:none}
+  .galeria li{flex:0 0 82%;scroll-snap-align:start}
+}
+
+/* Cómo trabajamos: línea de energía gruesa entre los pasos, con pulso cuando está dibujada */
+.banda-blanca .esq{margin-top:24px}
+.banda-blanca .esq-l::before,.banda-blanca .esq-l::after{height:3px;top:39px}
+.banda-blanca .esq-l svg{width:80px;height:80px;padding:8px;stroke-width:1.5}
+.banda-blanca .esq-l span{font-size:var(--t4)}
+.esq-pulso{position:absolute;top:31px;left:10%;right:10%;height:20px;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .4s ease;container-type:inline-size;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.esq-pulso::before{content:"";position:absolute;top:7px;left:-80px;width:80px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,#7FF2DF,transparent);animation:e-pulso 2.6s linear infinite}
+.esq.lleno .esq-pulso{opacity:1}
+@keyframes e-pulso{to{transform:translateX(calc(100cqw + 80px))}}
+@media (max-width:720px){.banda-blanca .esq-l::before,.banda-blanca .esq-l::after{top:40px;bottom:40px;left:39px;width:3px;height:auto}.banda-blanca .esq-l li{grid-template-columns:80px 1fr}.esq-pulso{display:none}}
+@media (prefers-reduced-motion:reduce){.esq-pulso{display:none}}
+
+/* Preguntas */
+.banda-gris.faq .faq-list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0 clamp(16px,2.5vw,32px)}
+
+/* Formulario sobre marino: etiquetas claras, campos blancos */
+.banda-form .contacto{padding-bottom:0}
+.banda-form .contacto-tx,.banda-form .contacto .quote{border-top-color:var(--band-line)}
+.banda-form .contacto-tx h2{font-size:clamp(2rem,1.3rem + 2.4vw,3.25rem);line-height:1.05}
+.banda-form .contacto-tx p{color:var(--band-muted)}
+.banda-form .contacto-tx a{color:var(--band-fg)}
+.banda-form .quote{color:var(--band-fg)}
+.banda-form .quote label,.banda-form .quote legend,.banda-form .form-paso{color:var(--band-fg)}
+.banda-form .quote .hint,.banda-form .form-priv{color:var(--band-muted)}
+.banda-form .quote a{color:var(--band-fg)}
+.banda-form .quote input:not([type=radio]):not([type=checkbox]),.banda-form .quote select,.banda-form .quote textarea{background:#fff;color:#1C2638;border-color:#fff}
+.banda-form .seg{background:rgb(255 255 255/.08);border-color:var(--band-line)}
+.banda-form .seg label{color:var(--band-fg)}
+.banda-form .seg label:has(input:checked){background:#fff;color:#0F2F6A}
+.banda-form .sabes{border-top-color:var(--band-line)}
+.banda-form .err-msg{color:#FFB4AB}
+.banda-form .btn-txt{color:var(--band-fg)}
+.banda-form .sel-box{background:rgb(255 255 255/.08);border-color:var(--band-line);color:var(--band-fg)}
+.banda-form .form-msg{color:var(--band-fg)}
+.banda-form+.footer,.band+.footer{border-top:1px solid var(--band-line)}
+
+/* Apariciones al bajar: fundido y subida de 14 px, escalonadas (solo con JS y sin movimiento reducido) */
+.rv{opacity:0;transform:translateY(14px)}
+.rv.rv-in{opacity:1;transform:none;transition:opacity .7s var(--e-ease),transform .7s var(--e-ease);transition-delay:var(--rv-d,0ms)}
+.esq{position:relative}
+.heroe-b h1{font-size:clamp(2.5rem,1.4rem + 3.4vw,4.25rem)}
+.e-base path{opacity:.6;stroke-width:2.5}
+.e-base .e-2{opacity:.28}
+.marcas-b .marcas-v{max-width:none}
+@media (prefers-reduced-motion:reduce){.marcas-b .marcas-v ul{justify-content:center;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut);gap:32px 64px}}
+
+/* Catálogo con fuerza: cabecera marino, accesos por uso con foto, rejilla de tarjetas grandes y tabla opcional */
+.cat-hero.heroe-b{padding-block:clamp(28px,4vw,56px) clamp(36px,5vw,72px);margin-bottom:0}
+.cat-hero.heroe-b .phc{position:relative;z-index:1}
+.cat-hero.heroe-b h1{font-size:clamp(2.5rem,1.4rem + 3.4vw,4.25rem);color:var(--band-fg)}
+.cat-hero.heroe-b .lead{color:var(--band-muted)}
+.cat-hero.heroe-b .crumbs,.cat-hero.heroe-b .crumbs a,.cat-hero.heroe-b .lead a{color:var(--band-fg)}
+.catalog{padding-top:clamp(28px,3.5vw,48px)}
+/* Accesos visuales por uso */
+.uso-chips.usos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;overflow:visible;scroll-snap-type:none}
+.ut{position:relative;display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:104px;padding:8px 16px 8px 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;
+  transition:border-color .2s ease,box-shadow .3s var(--e-ease),transform .3s var(--e-ease)}
+.ut-ph{width:88px;height:88px;display:grid;place-items:center;background:#F3F5F8;border-radius:var(--r);overflow:hidden}
+.ut-ph img{width:80%;height:80%;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s var(--e-ease)}
+.ut-ph .ph{width:100%;height:100%;display:grid;place-items:center}.ut-ph .ph svg{width:48px;height:48px}.ut-ph .ph-logo{display:none}
+.ut-t{display:grid;gap:2px;font-size:var(--t5);color:var(--muted);line-height:1.3}
+.ut-t b{font-size:1.125rem;font-weight:500;color:var(--head)}
+.ut .n{font-size:var(--t6);color:var(--muted);font-variant-numeric:tabular-nums}
+.ut[aria-pressed="true"]{border-color:var(--head);box-shadow:inset 0 0 0 1px var(--head);background:var(--tint)}
+.ut[hidden]{display:none}
+.ut:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.ut:hover{border-color:var(--line-strong);box-shadow:0 12px 28px -16px rgb(6 22 51/.35)}.ut:hover .ut-ph img{transform:scale(1.07)}}
+@media (max-width:640px){
+  .uso-chips.usos{gap:8px;margin-inline:0}
+  .ut{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:8px 6px 10px;min-height:0}
+  .ut-ph{width:64px;height:64px}
+  .ut-t{font-size:var(--t6)}.ut-t b{font-size:var(--t5)}
+  .ut .n{display:none}
+}
+/* Vistas */
+.vistas{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden}
+.vista-b{min-height:42px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);font:500 var(--t5)/1 var(--body);cursor:pointer}
+.vista-b+.vista-b{border-left:1px solid var(--line-strong)}
+.vista-b[aria-pressed="true"]{background:var(--head);color:var(--bg)}
+.cat-top{gap:12px 16px}
+.cat-top #count{margin-right:auto}
+@media (max-width:640px){.vistas{order:3;width:100%}.vista-b{flex:1}}
+/* Rejilla de tarjetas grandes */
+.grid.grid:not(.tabla){display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:20px;align-items:stretch}
+.grid:not(.tabla) .gc-in{height:100%}
+.grid:not(.tabla) .gc-placa{height:240px}
+.grid:not(.tabla) .gc.acc .gc-placa{height:180px}
+.grid:not(.tabla) .grid-sep{margin-top:20px}
+@media (max-width:640px){
+  .grid.grid:not(.tabla){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .grid:not(.tabla) .gc-placa,.grid:not(.tabla) .gc.acc .gc-placa{height:auto;aspect-ratio:1/1;padding:12px}
+  .grid:not(.tabla) .gc-tx{padding:12px 12px 14px;gap:2px}
+  .grid:not(.tabla) .gc-mod{font-size:1rem}
+  .grid:not(.tabla) .gc-pot{font-size:var(--t6)}
+  .grid:not(.tabla) .gc-precio{margin-top:8px}
+  .grid:not(.tabla) .gc-precio b{font-size:1.25rem}
+  .grid:not(.tabla) .gc-btn{width:100%;justify-content:center;padding:8px;margin-top:10px}
+}
+/* Ficha: foto grande, marca sin mayúsculas, salida, precio con cifras tabulares */
+.pd-marca{font-size:var(--t5);color:var(--muted)}
+.pd-img{aspect-ratio:auto;min-height:min(440px,52vh)}
+.pd-img img{width:92%;max-height:min(440px,52vh);aspect-ratio:auto;height:auto}
+#pd-sal:empty{display:none}
+.chip-opt{border-radius:var(--r)}
+.total .amt{font-size:clamp(1.75rem,1.3rem + 1.4vw,2.5rem)}
+/* Sin etiquetas en mayúsculas en la ficha y en el cargador elegido */
+.lbl,.sel-box .k{font-size:var(--t5);letter-spacing:0;text-transform:none;color:var(--head)}
+.banda-form .sel-box .k{color:var(--band-fg)}

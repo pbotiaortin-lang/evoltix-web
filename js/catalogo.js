@@ -43,7 +43,22 @@
   const usoTxt = m => isExt(m) ? "Torre de exterior" : m.tags.includes("domestico") || m.tags.includes("comunitario") ? (m.tags.includes("empresa") ? "Casa · comunidad · empresa" : "Casa y comunidad") : m.tags.includes("empresa") ? "Empresa" : "";
   const byId = id => DATA.modelos.find(x => x.id === id);
 
-  const state = { ambito: "todos", uso: "todos", marca: "todas", fase: "todas", extra: new Set(), orden: "rel", q: "" };
+  const state = { ambito: "todos", uso: "todos", marca: "todas", fase: "todas", extra: new Set(), orden: "rel", q: "", vista: "rejilla" };
+  const RM = matchMedia("(prefers-reduced-motion: reduce)");
+  /* «Con base» y «con cable» del mismo modelo van en una sola tarjeta (solo en la presentación; los datos no cambian) */
+  const baseName = m => m.modelo.replace(/\s+con\s+(base|cable)$/i, "").trim();
+  const gk = m => m.marca + "|" + baseName(m);
+  const GRUPOS = {};
+  (DATA.modelos || []).forEach(m => (GRUPOS[gk(m)] = GRUPOS[gk(m)] || []).push(m));
+  const grupo = m => GRUPOS[gk(m)] || [m];
+  const nombreDe = m => grupo(m).length > 1 ? baseName(m) : m.modelo;
+  // Representante de cada grupo: el modelo más barato de los que cumplen la búsqueda y los filtros
+  function colapsar(list) {
+    const rep = new Map();
+    list.forEach(m => { const k = gk(m), r = rep.get(k); if (!r || (m.desde ?? 1e9) < (r.desde ?? 1e9)) rep.set(k, m); });
+    return [...rep.values()];
+  }
+  const nGrupos = l => new Set(l.map(gk)).size;
   const norm = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   /* ---------- Búsqueda: tolera errores y tildes; entiende potencia (7,4 kW), tomas (2 tomas), red, salida y prestaciones ---------- */
   const kwsOf = m => (String(m.potencias || "").replace(/\d+\s*×\s*/g, "").match(/\d+(?:,\d+)?/g) || []).map(x => parseFloat(x.replace(",", ".")));
@@ -104,20 +119,20 @@
   const match = m => matchExcept(m, null);
 
   function countFor(key, v) {
-    return DATA.modelos.filter(m => {
+    return nGrupos(DATA.modelos.filter(m => {
       if (!matchExcept(m, key)) return false;
       if (key === "uso") return v === "todos" ? !isAcc(m) || state.uso === "accesorio" : inUso(m, v);
       if (key === "marca") return v === "todas" || m.marca === v;
       if (key === "fase") return v === "todas" || (v === "mono" ? /Mono/.test(m.fases) : /Tri/.test(m.fases));
       if (key === "extra") return !!m[v];
       return true;
-    }).length;
+    }));
   }
   function paintCounts() {
     document.querySelectorAll("[data-filter] .fopt").forEach(b => {
       const key = b.closest("[data-filter]").dataset.filter;
       let n = countFor(key, b.dataset.v);
-      if (key === "uso" && b.dataset.v === "todos") n = DATA.modelos.filter(m => matchExcept(m, "uso")).length;
+      if (key === "uso" && b.dataset.v === "todos") n = nGrupos(DATA.modelos.filter(m => matchExcept(m, "uso")));
       let c = b.querySelector(".n"); if (!c) { c = document.createElement("span"); c.className = "n"; b.insertBefore(c, b.querySelector(".ck")); }
       c.textContent = n;
       b.classList.toggle("zero", n === 0 && b.getAttribute("aria-pressed") !== "true");
@@ -142,11 +157,16 @@
   function buildUsoChips() {
     const s = document.querySelector(".cat-search"); if (!s || document.querySelector(".uso-chips")) return;
     const row = document.createElement("div");
-    row.className = "uso-chips"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Tipo de cargador");
-    row.innerHTML = [...document.querySelectorAll('[data-filter="uso"] .fopt')].map(b =>
-      `<button type="button" class="uc" data-uc="${esc(b.dataset.v)}" aria-pressed="false">${esc(UC[b.dataset.v] || b.textContent)}<span class="n"></span></button>`).join("");
+    row.className = "uso-chips usos"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Tipo de cargador");
+    // Cada acceso lleva la foto de un producto real de ese grupo (el más económico con foto)
+    const foto = v => DATA.modelos.filter(m => inUso(m, v) && m.imagen && m.desde).sort((a, b) => a.desde - b.desde)[0];
+    row.innerHTML = [["1", "1 toma", "un coche"], ["2", "2 tomas", "dos coches a la vez"], ["exterior", "Torres", "de exterior"]].map(([v, t, d]) => {
+      const m = foto(v);
+      return `<button type="button" class="ut" data-uc="${v}" aria-pressed="false"><span class="ut-ph">${m ? media(m) : ""}</span><span class="ut-t"><b>${t}</b> <span>${d}</span></span><span class="n"></span></button>`;
+    }).join("");
     s.after(row);
-    row.addEventListener("click", e => { const u = e.target.closest("[data-uc]"); if (u) window.EVX_setUso(u.dataset.uc); });
+    row.addEventListener("click", e => { const u = e.target.closest("[data-uc]"); if (u) window.EVX_setUso(u.getAttribute("aria-pressed") === "true" ? "todos" : u.dataset.uc); });
+    document.querySelectorAll("[data-vista]").forEach(bt => bt.addEventListener("click", () => { state.vista = bt.dataset.vista; render(); }));
   }
 
   function buildFilters() {
@@ -279,10 +299,30 @@
   }
   const fasesTxt = f => /Mono/.test(f) && /Tri/.test(f) ? "mono o trifásico" : /Tri/.test(f) ? "trifásico" : /Mono/.test(f) ? "monofásico" : "";
   const kwTxt = m => { const k = kwsOf(m); if (!k.length) return ""; const a = kwMin(m), b = kwMax(m), f = n => String(n).replace(".", ","); return (a === b ? f(b) : f(a) + " a " + f(b)) + "\u00a0kW"; };
-  function card(m) {
-    const acc = isAcc(m), nv = m.versiones.length, name = esc(m.marca + " " + m.modelo);
-    const datos = acc ? chips(m) : [isExt(m) ? "Torre de exterior" : "", kwTxt(m), tomasTxt(m), fasesTxt(m.fases), shortOut(m.salida)].filter(Boolean);
-    const desde = m.desde && m.hasta && m.hasta > m.desde;
+  function card(m) { return state.vista === "tabla" ? fila(m) : tarjeta(m); }
+  const salidaTxt = m => grupo(m).length > 1 ? "Base o cable T2" : shortOut(m.salida);
+  /* Tarjeta grande: foto sobre placa, marca, modelo, potencia en una línea, precio grande, IVA debajo y un solo botón */
+  function tarjeta(m) {
+    const acc = isAcc(m), g = grupo(m), nom = nombreDe(m);
+    const pot = acc ? chips(m)[0] : [kwTxt(m), tomasTxt(m)].filter(Boolean).join(" · ");
+    const desde = g.length > 1 || (m.hasta && m.hasta > m.desde);
+    const precio = m.desde
+      ? `<p class="gc-precio">${desde ? '<span class="gc-desde">desde</span>' : ""}<b>${conIva(m.desde)}</b></p><p class="gc-iva">IVA incluido · ${eur(m.desde)} sin IVA${acc ? "" : " · instalación aparte"}</p>`
+      : `<p class="gc-precio"><b>Consultar</b></p><p class="gc-iva">Te lo indicamos en el presupuesto</p>`;
+    return `<article class="gc${acc ? " acc" : ""}" id="m-${esc(m.id)}"><div class="gc-in">
+      <div class="gc-placa">${media(m)}</div>
+      <div class="gc-tx">
+        <p class="gc-marca">${esc(m.marca)}</p>
+        <h3 class="gc-mod">${esc(nom)}</h3>
+        <p class="gc-pot">${esc(pot || "")}</p>
+        ${precio}
+        <button class="gc-btn" type="button" data-open="${esc(m.id)}">${g.length > 1 || m.versiones.length > 1 ? "Ver opciones" : "Ver ficha"}<span class="visually-hidden"> de ${esc(m.marca + " " + nom)}</span><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div></div></article>`;
+  }
+  function fila(m) {
+    const acc = isAcc(m), nv = m.versiones.length + grupo(m).length - 1, name = esc(m.marca + " " + nombreDe(m));
+    const datos = acc ? chips(m) : [isExt(m) ? "Torre de exterior" : "", kwTxt(m), tomasTxt(m), fasesTxt(m.fases), salidaTxt(m)].filter(Boolean);
+    const desde = m.desde && ((m.hasta && m.hasta > m.desde) || grupo(m).length > 1);
     const price = m.desde
       ? `<p class="tf-precio">${desde ? '<span class="tf-desde">desde</span> ' : ""}<b>${conIva(m.desde)}</b> <span class="tf-incl">IVA incl.</span></p>
         <p class="tf-iva"><span>${eur(m.desde)} sin IVA</span>${acc ? "" : " · <span>instalación aparte</span>"}</p>`
@@ -291,7 +331,7 @@
       <button class="tf-ph" type="button" data-open="${esc(m.id)}" tabindex="-1" aria-hidden="true">${media(m)}</button>
       <div class="tf-tx">
         <p class="tf-marca">${esc(m.marca)}</p>
-        <h3 class="tf-mod">${esc(m.modelo)}</h3>
+        <h3 class="tf-mod">${esc(nombreDe(m))}</h3>
         <p class="tf-pot">${datos.map(d => `<span>${esc(d)}</span>`).join(" · ")}</p>
         ${price}
         <button class="tf-btn" type="button" data-open="${esc(m.id)}">${nv > 1 ? "Ver opciones" : "Ver ficha"}<span class="visually-hidden"> de ${name}</span></button>
@@ -300,7 +340,9 @@
   }
 
   function render() {
-    let list = DATA.modelos.filter(m => match(m) && (state.uso === "todos" ? true : true));
+    let list = colapsar(DATA.modelos.filter(m => match(m)));
+    $("#grid").classList.toggle("tabla", state.vista === "tabla");
+    document.querySelectorAll("[data-vista]").forEach(b => b.setAttribute("aria-pressed", b.dataset.vista === state.vista));
     if (state.uso === "todos") list.sort((a, b) => isAcc(a) - isAcc(b));
     if (state.q && state.orden === "rel") list = [...list].sort((a, b) => isAcc(a) - isAcc(b) || qScore(b, QP) - qScore(a, QP));
     if (state.orden === "pot") list = [...list].sort((a, b) => isAcc(a) - isAcc(b) || kwMax(b) - kwMax(a) || (a.desde ?? 1e9) - (b.desde ?? 1e9));
@@ -333,9 +375,9 @@
   function alternativas() {
     if (!state.q) return "";
     const P = QP, sc = m => P.words.filter(w => wordHits(w, m)).length * 2 + P.kw.filter(k => kwsOf(m).some(x => Math.abs(x - k) < .05)).length * 2 + (P.tomas && tomasOf(m).has(P.tomas) ? 1 : 0);
-    const l = DATA.modelos.filter(m => !isAcc(m)).map(m => [m, sc(m)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || (a[0].desde ?? 1e9) - (b[0].desde ?? 1e9)).slice(0, 3);
-    const eco = !l.length, lista = eco ? DATA.modelos.filter(m => !isAcc(m) && m.desde).sort((a, b) => a.desde - b.desde).slice(0, 3).map(m => [m]) : l;
-    return lista.length ? `<p>${eco ? "Los más económicos del catálogo:" : "Lo más parecido:"}</p><ul class="empty-alt">${lista.map(([m]) => `<li><button type="button" class="tlink" data-open="${esc(m.id)}">${esc(m.marca + " " + m.modelo)}</button>${m.desde ? " · " + conIva(m.desde) : ""}</li>`).join("")}</ul>` : "";
+    const l = colapsar(DATA.modelos.filter(m => !isAcc(m))).map(m => [m, sc(m)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || (a[0].desde ?? 1e9) - (b[0].desde ?? 1e9)).slice(0, 3);
+    const eco = !l.length, lista = eco ? colapsar(DATA.modelos.filter(m => !isAcc(m) && m.desde)).sort((a, b) => a.desde - b.desde).slice(0, 3).map(m => [m]) : l;
+    return lista.length ? `<p>${eco ? "Los más económicos del catálogo:" : "Lo más parecido:"}</p><ul class="empty-alt">${lista.map(([m]) => `<li><button type="button" class="tlink" data-open="${esc(m.id)}">${esc(m.marca + " " + nombreDe(m))}</button>${m.desde ? " · desde " + conIva(m.desde) : ""}</li>`).join("")}</ul>` : "";
   }
   function chipsOn() {
     const box = $("#chips-on"); if (!box) return;
@@ -364,6 +406,10 @@
 
   function openProduct(id) {
     const m = byId(id); if (!m) return;
+    // Al cambiar de salida con la ficha abierta, el precio cuenta desde el valor anterior y la foto se funde
+    const t0 = dlg().open && $("#pd-total"), i0 = dlg().open && $("#pd-img img");
+    precioPrevio = t0 && t0.dataset.v ? +t0.dataset.v : null;
+    fotoPrevia = i0 ? i0.getAttribute("src") : null;
     const conf = DATA.v2c && DATA.v2c[m.modelo];
     cur = { m, conf };
     const tech = Object.entries(m.detalle || {}).filter(([, v]) => v && v !== "—")
@@ -375,8 +421,9 @@
         ${m.ficha ? `<a class="pd-doc" href="${/^https?:/.test(m.ficha) ? esc(m.ficha) : "docs/" + esc(m.ficha)}" target="_blank" rel="noopener">${ICON.doc}<span><b>Ficha técnica del fabricante</b><small>PDF · ${esc(m.marca)}</small></span></a>` : ""}
       </div>
       <div class="pd-body">
-        <div><div class="eyebrow">${esc(isAcc(m) ? m.marca + " · " + m.categoria : [m.marca, tomasTxt(m), usoTxt(m)].filter(Boolean).join(" · "))}</div><h2 id="pd-title" style="margin-top:8px">${esc(m.modelo)}</h2></div>
+        <div><div class="pd-marca">${esc(isAcc(m) ? m.marca + " · " + m.categoria : [m.marca, tomasTxt(m), usoTxt(m)].filter(Boolean).join(" · "))}</div><h2 id="pd-title" style="margin-top:8px">${esc(m.modelo)}</h2></div>
         <p class="pd-desc">${esc(m.descripcion)}</p>
+        <div id="pd-sal"></div>
         <div id="pd-opts" class="pd-opts"></div>
         <div class="total" aria-live="polite"><div><small>${isAcc(m) ? "Precio" : m.versiones.every(v => !v.codigo) ? "Precio del equipo, desde" : "Precio del equipo"}</small><span class="amt" id="pd-total"></span><small><span id="pd-iva"></span>${isAcc(m) ? "" : " · la instalación se presupuesta aparte"}</small></div></div>
         <div class="pd-acts">
@@ -388,6 +435,13 @@
         ${forM.length ? `<div class="pd-rel"><span class="lbl">Compatible con</span>${forM.map(a => `<button type="button" class="rel" data-open-rel="${esc(a.id)}"><span class="rel-img">${media(a)}</span><span><b>${esc(a.marca + " " + a.modelo)}</b><small>${a.desde ? "Equipo desde " + conIva(a.desde) + " IVA incl." : "Consultar"}</small></span></button>`).join("")}</div>` : ""}
         ${isAcc(m) ? "" : `<details class="acc"><summary>Especificaciones técnicas</summary><dl class="tech"><dt>Potencia</dt><dd class="mono">${esc(m.potencias)} kW</dd><dt>Red</dt><dd>${esc(m.fases)}</dd><dt>Tomas</dt><dd>${esc(m.tomas)}</dd><dt>Salida</dt><dd>${esc(m.salida)}${m.cable ? " · " + esc(m.cable) : ""}</dd><dt>Conectividad</dt><dd>${esc(m.conectividad)}</dd>${tech}</dl></details>`}
       </div>`;
+    const g = grupo(m);
+    if (g.length > 1) {
+      $("#pd-sal").innerHTML = `<div class="opt-group"><span class="lbl">Salida</span><div class="chips-opt" role="radiogroup" aria-label="Salida">${g.map(x => `<button type="button" class="chip-opt" role="radio" aria-checked="${x === m}" tabindex="${x === m ? 0 : -1}" data-sal="${esc(x.id)}">${/cable/i.test(x.modelo) ? "Con cable" : "Con base"}</button>`).join("")}</div></div>`;
+      const ir = id2 => { openProduct(id2); const n = $(`#pd-sal [data-sal="${CSS.escape(id2)}"]`); if (n) n.focus(); };
+      $("#pd-sal").onclick = e => { const b = e.target.closest("[data-sal]"); if (b && b.dataset.sal !== m.id) ir(b.dataset.sal); };
+      $("#pd-sal").onkeydown = e => { if (!/Arrow(Left|Right|Up|Down)/.test(e.key)) return; e.preventDefault(); ir(g[(g.indexOf(m) + 1) % g.length].id); };
+    }
     conf ? buildConfigurator(m, conf) : buildVersions(m);
     $("#pd-inst").onclick = () => toForm(isAcc(m) ? "instalacion" : "instalacion");
     $("#pd-eq").onclick = () => toForm("equipo");
@@ -396,9 +450,31 @@
     $("#pd-content .pd-body").scrollTop = 0;
   }
 
+  let precioPrevio = null, fotoPrevia = null;
   function setImage(file) {
     const box = $("#pd-img"); if (!box) return;
+    const i1 = box.querySelector("img"), antes = i1 ? i1.getAttribute("src") : fotoPrevia;
     box.innerHTML = media(cur.m, file || cur.m.imagen);
+    const im = box.querySelector("img");
+    if (im && antes && im.getAttribute("src") !== antes && !RM.matches)
+      im.animate([{ opacity: 0, transform: "scale(.97)", filter: "blur(4px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 360, easing: "cubic-bezier(.23,1,.32,1)" });
+    fotoPrevia = null;
+  }
+  // El precio cuenta hasta el nuevo valor (ease-out, 450 ms); con movimiento reducido cambia sin más
+  function ponPrecio(el, n) {
+    if (!el) return;
+    if (!n) { el.textContent = "Consultar"; delete el.dataset.v; precioPrevio = null; return; }
+    const a = el.dataset.v ? +el.dataset.v : precioPrevio; precioPrevio = null;
+    el.dataset.v = n;
+    if (a == null || a === n || RM.matches) { el.textContent = conIva(n); return; }
+    const t0 = performance.now(), D = 450;
+    const paso = t => {
+      if (+el.dataset.v !== n) return;
+      const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = k < 1 ? conIva(Math.round((a + (n - a) * e) * 100) / 100) : conIva(n);
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
   }
 
   function buildVersions(m) {
@@ -475,7 +551,7 @@
     const v = cur.m.versiones[i];
     cur.sel = { version: v ? v.nombre : "", codigo: v ? v.codigo : "", precio: v ? v.precio : null, fases: v ? v.fases : "",
       detalle: v ? [v.kw && v.kw !== "—" ? v.kw + " kW" : "", v.fases !== "—" ? v.fases : "", v.salida !== "—" ? v.salida : "", v.cable].filter(Boolean).join(" · ") : "" };
-    $("#pd-total").textContent = v && v.precio ? conIva(v.precio) : "Consultar";
+    ponPrecio($("#pd-total"), v && v.precio);
     $("#pd-iva").textContent = v && v.precio ? "IVA incluido (" + eur(v.precio) + " sin IVA)" : "Te lo damos en el presupuesto";
     setImage(v && v.imagen);
     // Ficha técnica: la de la versión elegida si tiene una propia

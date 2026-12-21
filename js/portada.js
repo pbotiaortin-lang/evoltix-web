@@ -32,17 +32,17 @@
       const sal = [...new Set(vs.map(v => salidaDe(v.salida)).filter(Boolean))].sort().join(" o ");
       return { id: m0.id, marca: m0.marca, nombre: baseName(m0), min, kwMin: Math.min(...kws), kwMax: Math.max(...kws), tomas, sal };
     }).filter(g => g.min);
-    box.innerHTML = filas.map(g => `<article class="fila">
-      <div class="fila-ph"><img src="${esc(img(g.min.v.imagen || g.min.m.imagen))}" alt="" loading="lazy" width="500" height="500"></div>
-      <div class="fila-tx">
-        <p class="fila-marca">${esc(g.marca)}</p>
-        <h3 class="fila-mod">${esc(g.nombre)}</h3>
-        <p class="fila-pot"><span>${g.kwMin === g.kwMax ? kw(g.kwMax) : kw(g.kwMin) + " a " + kw(g.kwMax)} kW</span> · <span>${g.tomas} ${g.tomas > 1 ? "tomas" : "toma"}</span>${g.sal ? ` · <span>${g.sal}</span>` : ""}</p>
-        <p class="fila-precio"><span class="desde">desde</span> <b>${eur(conIva(g.min.v.precio))}</b> <span class="iva-incl">IVA incl.</span></p>
-        <p class="fila-iva"><span>${eur(g.min.v.precio)} sin IVA</span> · <span>instalación aparte</span></p>
-        <a class="fila-btn" href="/catalogo#p-${esc(g.id)}">Ver opciones<span class="visually-hidden"> de ${esc(g.marca)} ${esc(g.nombre)}</span></a>
-      </div></article>`).join("");
-    const total = CAT.filter(m => !esAcc(m)).length, enl = $("[data-total]");
+    box.innerHTML = filas.map(g => `<article class="gc" data-aparece><div class="gc-in">
+      <div class="gc-placa"><img src="${esc(img(g.min.v.imagen || g.min.m.imagen))}" alt="" loading="lazy" width="500" height="500"></div>
+      <div class="gc-tx">
+        <p class="gc-marca">${esc(g.marca)}</p>
+        <h3 class="gc-mod">${esc(g.nombre)}</h3>
+        <p class="gc-pot">${g.kwMin === g.kwMax ? kw(g.kwMax) : kw(g.kwMin) + " a " + kw(g.kwMax)} kW · ${g.tomas} ${g.tomas > 1 ? "tomas" : "toma"}${g.sal ? " · " + g.sal : ""}</p>
+        <p class="gc-precio"><span class="gc-desde">desde</span><b>${eur(conIva(g.min.v.precio))}</b></p>
+        <p class="gc-iva">IVA incluido · ${eur(g.min.v.precio)} sin IVA · instalación aparte</p>
+        <a class="gc-btn" href="/catalogo#p-${esc(g.id)}">Ver opciones<span class="visually-hidden"> de ${esc(g.marca)} ${esc(g.nombre)}</span><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div></div></article>`).join("");
+    const total = new Set(CAT.filter(m => !esAcc(m)).map(m => m.marca + "|" + baseName(m))).size, enl = $("[data-total]");
     if (enl && total) enl.firstChild.textContent = `Ver los ${total} cargadores `;
   }
 
@@ -92,4 +92,37 @@
     const u = $("#ubicacion"); if (u) u.value = a.dataset.para;
     window.EVX_irPaso && window.EVX_irPaso(1);
   }));
+
+  /* ---------- Opción B del héroe (?heroe=video): vídeo real en bucle, sin sonido, con póster ---------- */
+  const mos = $(".heroe-b .mosaico");
+  if (mos && new URLSearchParams(location.search).get("heroe") === "video") {
+    const f = document.createElement("figure"); f.className = "heroe-video";
+    f.innerHTML = `<video muted playsinline loop preload="metadata" poster="img/obras/video-circutor-ehome-poster.jpg" aria-label="Vídeo de un cargador Circutor eHome instalado en un garaje"><source src="img/obras/video-circutor-ehome.mp4" type="video/mp4"></video><figcaption>Circutor eHome</figcaption>`;
+    mos.replaceWith(f);
+    const vid = $("video", f);
+    if (!RM.matches) {
+      vid.autoplay = true;
+      new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vid.play().catch(() => {}) : vid.pause())).observe(f);
+      document.addEventListener("visibilitychange", () => document.hidden ? vid.pause() : vid.play().catch(() => {}));
+    }
+  }
+
+  /* ---------- Cómo trabajamos: pulso de energía cuando la línea ya está dibujada ---------- */
+  $$("[data-esquema]").forEach(f => {
+    const p = document.createElement("span"); p.className = "esq-pulso"; p.setAttribute("aria-hidden", "true"); f.append(p);
+    const ver = () => f.classList.toggle("lleno", parseFloat(getComputedStyle($(".esq-l", f)).getPropertyValue("--p")) >= .999);
+    addEventListener("scroll", ver, { passive: true }); ver();
+  });
+
+  /* ---------- Apariciones al bajar: fundido y subida, escalonadas entre hermanos ---------- */
+  if (!RM.matches && "IntersectionObserver" in window) {
+    const els = $$("[data-aparece], .tarjetas .gc, .galeria li, .pasos li, .esq-l li");
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, hermanos = [...el.parentElement.children].filter(x => x.classList.contains("rv"));
+      el.style.setProperty("--rv-d", Math.min(hermanos.indexOf(el), 5) * 70 + "ms");
+      el.classList.add("rv-in"); io.unobserve(el);
+    }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(el => { el.classList.add("rv"); io.observe(el); });
+  }
 })();
