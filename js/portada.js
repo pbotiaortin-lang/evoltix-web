@@ -40,7 +40,7 @@
         <p class="gc-pot">${g.kwMin === g.kwMax ? kw(g.kwMax) : kw(g.kwMin) + " a " + kw(g.kwMax)} kW · ${g.tomas} ${g.tomas > 1 ? "tomas" : "toma"}${g.sal ? " · " + g.sal : ""}</p>
         <p class="gc-precio"><span class="gc-desde">desde</span><b>${eur(conIva(g.min.v.precio))}</b></p>
         <p class="gc-iva">IVA incluido · ${eur(g.min.v.precio)} sin IVA · instalación aparte</p>
-        <a class="gc-btn" href="/catalogo#p-${esc(g.id)}">Ver opciones<span class="visually-hidden"> de ${esc(g.marca)} ${esc(g.nombre)}</span><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="gc-btn" data-foto="${esc(g.id)}" href="/catalogo#p-${esc(g.id)}">Ver opciones<span class="visually-hidden"> de ${esc(g.marca)} ${esc(g.nombre)}</span><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div></div></article>`).join("");
     const total = new Set(CAT.filter(m => !esAcc(m)).map(m => m.marca + "|" + baseName(m))).size, enl = $("[data-total]");
     if (enl && total) enl.firstChild.textContent = `Ver los ${total} cargadores `;
@@ -58,16 +58,44 @@
     }, 5600);
   }
 
-  /* ---------- Esquema: la línea verde avanza con el scroll y cada símbolo se dibuja al llegar ---------- */
-  const esq = $$("[data-esquema]");
-  if (esq.length) {
-    const pinta = () => esq.forEach(f => {
-      const l = $(".esq-l", f), lis = $$("li", l), r = f.getBoundingClientRect(), vh = innerHeight;
-      const p = RM.matches ? 1 : Math.max(0, Math.min(1, (vh * .85 - r.top) / (r.height + vh * .35)));
-      l.style.setProperty("--p", p.toFixed(3));
-      lis.forEach((li, k) => li.classList.toggle("on", p * lis.length >= k - .05));
-    });
-    addEventListener("scroll", pinta, { passive: true }); addEventListener("resize", pinta); pinta();
+  /* ---------- Cómo trabajamos: foto fija con puntos que se encienden y pasos que avanzan con el scroll ----------
+     Escritorio: la foto queda fija y los pasos pasan uno por pantalla. Móvil: los pasos se deslizan en horizontal.
+     Cada paso enciende una marca más de la foto (contador, protecciones, línea, cargador, plaza). */
+  const pro = $(".pro");
+  if (pro) {
+    pro.classList.add("pro-js");
+    const lista = $(".pro-pasos", pro), pasos = $$("li", lista), marcas = $$("[data-m]", pro), barra = $(".pro-barra i", pro);
+    const movil = matchMedia("(max-width: 899px)");
+    let n0 = -1, pend = 0;
+    const marca = n => {
+      if (n === n0) return; n0 = n;
+      marcas.forEach(m => m.classList.toggle("on", +m.dataset.m <= n));
+      pasos.forEach((p, i) => p.classList.toggle("on", i === n));
+    };
+    const medir = () => {
+      pend = 0;
+      let p, n;
+      if (movil.matches) {
+        const max = lista.scrollWidth - lista.clientWidth;
+        p = max > 0 ? lista.scrollLeft / max : 0;
+        n = Math.round(p * (pasos.length - 1));
+        const r = pro.getBoundingClientRect();
+        if (r.top > innerHeight * .6) n = -1;
+        barra.style.transform = `scaleX(${Math.max(.04, (n + 1) / pasos.length)})`;
+      } else {
+        const c = innerHeight * .5;
+        n = -1;
+        pasos.forEach((li, i) => { if (li.getBoundingClientRect().top < c) n = i; });
+        const r = lista.getBoundingClientRect();
+        p = Math.max(0, Math.min(1, (c - r.top) / r.height));
+        barra.style.transform = `scaleY(${p.toFixed(4)})`;
+      }
+      marca(n);
+    };
+    const pide = () => { if (!pend) pend = requestAnimationFrame(medir); };
+    addEventListener("scroll", pide, { passive: true }); lista.addEventListener("scroll", pide, { passive: true });
+    addEventListener("resize", pide); movil.addEventListener && movil.addEventListener("change", pide);
+    medir();
   }
 
   /* ---------- Obras: visor al tocar, con flechas y teclado ---------- */
@@ -107,16 +135,10 @@
     }
   }
 
-  /* ---------- Cómo trabajamos: pulso de energía cuando la línea ya está dibujada ---------- */
-  $$("[data-esquema]").forEach(f => {
-    const p = document.createElement("span"); p.className = "esq-pulso"; p.setAttribute("aria-hidden", "true"); f.append(p);
-    const ver = () => f.classList.toggle("lleno", parseFloat(getComputedStyle($(".esq-l", f)).getPropertyValue("--p")) >= .999);
-    addEventListener("scroll", ver, { passive: true }); ver();
-  });
 
   /* ---------- Apariciones al bajar: fundido y subida, escalonadas entre hermanos ---------- */
   if (!RM.matches && "IntersectionObserver" in window) {
-    const els = $$("[data-aparece], .tarjetas .gc, .galeria li, .pasos li, .esq-l li");
+    const els = $$("[data-aparece], .tarjetas .gc");
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target, hermanos = [...el.parentElement.children].filter(x => x.classList.contains("rv"));

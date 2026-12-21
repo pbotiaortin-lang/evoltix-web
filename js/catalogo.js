@@ -647,6 +647,9 @@
     if (!dlg().open) dlg().showModal();
   }
 
+  // Para View Transitions entre páginas: movimiento.js abre la ficha en el primer fotograma si llega con #p-ID
+  window.EVX_abrirFicha = id => { if (byId(id)) openProduct(id); };
+
   /* ---------- Inicio ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     if (!$("#grid")) return;
@@ -672,7 +675,12 @@
       if (e.target.closest("a") || e.target.closest(".cmp-l")) return;
       const o = e.target.closest("[data-open]"), q = e.target.closest("[data-quote]");
       if (q) { const m = byId(q.dataset.quote); cur = { m }; toForm("instalacion", m, null); return; }
-      if (o) openProduct(o.dataset.open);
+      if (o) {
+        // Con View Transitions la foto de la tarjeta viaja hasta la ficha; si no hay soporte, apertura normal
+        const im = o.closest(".gc, .tf") && o.closest(".gc, .tf").querySelector("img");
+        if (window.EVX_vt && im) window.EVX_vt(im, () => openProduct(o.dataset.open), () => $("#pd-img img"));
+        else openProduct(o.dataset.open);
+      }
     });
     $("#pd-close").onclick = () => dlg().close();
     dlg().addEventListener("click", e => { if (e.target === dlg()) dlg().close(); });
