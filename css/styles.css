@@ -1,6 +1,6 @@
 /* EVOLTIX by TECIMEL · sistema «Tarifa» (rama rediseno-2026, elegido el 21/12/2026)
    La hoja de tarifa del instalador: papel blanco, tinta marino, filetes que ordenan y cifras tabulares.
-   IBM Plex Sans (400/500/600), radios de 2 px, sin sombras ni degradados. Detalle en DESIGN.md.
+   Archivo y Archivo Expanded (provisional; ver DESIGN.md), radios de 2 px, sin sombras ni degradados. Detalle en DESIGN.md.
    Fase 3, parte 1: solo tokens y tipografía. Los componentes se rehacen en las partes siguientes. */
 
 /* ---------- Fuentes (PROVISIONAL: Archivo). Para cambiar de fuente basta con tocar estas dos reglas y los woff2 de /fonts.
@@ -1646,3 +1646,7 @@ html.js .mainbar.sobre:not(.solida) .logo img{background:none;padding:0}
 .lineas li::before{content:counter(ln,decimal-leading-zero);position:absolute;left:0;top:18px;font:var(--w-titular) 1rem/1.6 var(--display);color:var(--ok)}
 .uses-6{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:760px){.lineas{grid-template-columns:minmax(0,1fr)}.uses-6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Revisión final: restos de la versión anterior (iconos en círculo y etiqueta en mayúsculas) */
+.use .go{width:auto;height:auto;border-radius:0;background:none;color:var(--ok)}
+.call-card .ic{background:none!important;border-radius:0!important;color:var(--head);width:auto;height:auto}
+.toc b{text-transform:none;letter-spacing:0;font-size:var(--t5)}

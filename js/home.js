@@ -96,7 +96,9 @@
   addEventListener("hashchange", goMant);
   addEventListener("load", () => setTimeout(goMant, 150));
   // Desde la página de Empresas: /#presupuesto-empresa deja marcado «Empresa / nave / comercio» en el formulario
-  const goEmp = () => { if (location.hash !== "#presupuesto-empresa") return; const u = $("ubicacion"); if (u) u.value = "Empresa / nave / comercio"; const c = $("contacto"); if (c) c.scrollIntoView(); };
+  // Desde Garaje (/#presupuesto-garaje) y Empresas (/#presupuesto-empresa) el formulario llega con el tipo de instalación marcado
+  const PARA = { "#presupuesto-empresa": "Empresa / nave / comercio", "#presupuesto-garaje": "Plaza en garaje comunitario" };
+  const goEmp = () => { const t = PARA[location.hash]; if (!t) return; const u = $("ubicacion"); if (u) u.value = t; const c = $("contacto"); if (c) c.scrollIntoView(); };
   addEventListener("hashchange", goEmp);
   addEventListener("load", () => setTimeout(goEmp, 150));
 
