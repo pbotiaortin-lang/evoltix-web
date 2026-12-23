@@ -307,7 +307,7 @@
     const pot = acc ? chips(m)[0] : [kwTxt(m), tomasTxt(m)].filter(Boolean).join(" · ");
     const desde = g.length > 1 || (m.hasta && m.hasta > m.desde);
     const precio = m.desde
-      ? `<p class="gc-precio">${desde ? '<span class="gc-desde">desde</span>' : ""}<b>${conIva(m.desde)}</b></p><p class="gc-iva">IVA incluido · ${eur(m.desde)} sin IVA${acc ? "" : " · instalación aparte"}</p>`
+      ? `<p class="gc-precio">${desde ? '<span class="gc-desde">desde</span>' : ""}<b>${conIva(m.desde)}</b><span class="gc-ivainc">IVA incluido</span></p><p class="gc-iva"><span class="gi">${eur(m.desde)} sin IVA</span>${acc ? "" : "<span class=\"gi-s\"> · </span><span class=\"gi\">instalación aparte</span>"}</p>`
       : `<p class="gc-precio"><b>Consultar</b></p><p class="gc-iva">Te lo indicamos en el presupuesto</p>`;
     return `<article class="gc${acc ? " acc" : ""}" id="m-${esc(m.id)}"><div class="gc-in">
       <div class="gc-placa">${media(m)}</div>

@@ -38,8 +38,8 @@
         <p class="gc-marca">${esc(g.marca)}</p>
         <h3 class="gc-mod">${esc(g.nombre)}</h3>
         <p class="gc-pot">${g.kwMin === g.kwMax ? kw(g.kwMax) : kw(g.kwMin) + " a " + kw(g.kwMax)} kW · ${g.tomas} ${g.tomas > 1 ? "tomas" : "toma"}${g.sal ? " · " + g.sal : ""}</p>
-        <p class="gc-precio"><span class="gc-desde">desde</span><b>${eur(conIva(g.min.v.precio))}</b></p>
-        <p class="gc-iva">IVA incluido · ${eur(g.min.v.precio)} sin IVA · instalación aparte</p>
+        <p class="gc-precio"><span class="gc-desde">desde</span><b>${eur(conIva(g.min.v.precio))}</b><span class="gc-ivainc">IVA incluido</span></p>
+        <p class="gc-iva"><span class="gi">${eur(g.min.v.precio)} sin IVA</span><span class="gi-s"> · </span><span class="gi">instalación aparte</span></p>
         <a class="gc-btn" data-foto="${esc(g.id)}" href="/catalogo#p-${esc(g.id)}">Ver opciones<span class="visually-hidden"> de ${esc(g.marca)} ${esc(g.nombre)}</span><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div></div></article>`).join("");
     const total = new Set(CAT.filter(m => !esAcc(m)).map(m => m.marca + "|" + baseName(m))).size, enl = $("[data-total]");
@@ -69,7 +69,7 @@
     let n0 = -1, pend = 0;
     const marca = n => {
       if (n === n0) return; n0 = n;
-      marcas.forEach(m => m.classList.toggle("on", +m.dataset.m <= n));
+      marcas.forEach(m => { m.classList.toggle("on", +m.dataset.m <= n); m.classList.toggle("act", +m.dataset.m === n); });
       pasos.forEach((p, i) => p.classList.toggle("on", i === n));
     };
     const medir = () => {
@@ -105,7 +105,8 @@
     const ver = k => {
       i = (k + items.length) % items.length;
       const im = $("img", items[i]);
-      $("img", v).src = im.currentSrc || im.src; $("img", v).alt = im.alt;
+      let vi = $("img", v); if (!vi) { vi = document.createElement("img"); $("figure", v).prepend(vi); }
+      vi.src = im.currentSrc || im.src; vi.alt = im.alt;
       $("figcaption", v).innerHTML = $(".etq", items[i]).innerHTML;
     };
     items.forEach((li, k) => $("[data-ampliar]", li).addEventListener("click", () => { ver(k); v.showModal(); }));
