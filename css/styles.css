@@ -1684,3 +1684,4 @@ html.js .mainbar.sobre:not(.solida) .logo img{background:none;padding:0}
   .grid:not(.tabla) .gc-iva .gi{display:block;white-space:nowrap}
   .grid:not(.tabla) .gc-iva .gi-s{display:none}
 }
+@media (max-width:400px){.donde-a{grid-template-columns:96px minmax(0,1fr);gap:14px}.donde-tx{min-width:0;padding-right:0}.donde-tx b{display:block;font-size:1.125rem}.donde-tx b::after{display:inline-block;vertical-align:-3px;margin-left:8px}.donde-tx>span{overflow-wrap:break-word}}
